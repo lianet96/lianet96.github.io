@@ -605,3 +605,27 @@ body {
 .inst-photos .taped:first-child:nth-last-child(2) img { aspect-ratio: 3/4; object-fit: cover; }
 .board-pages:has(> :only-child) { grid-template-columns: minmax(0, 720px); }
 @media (max-width: 900px) { .reel-wrap { grid-template-columns: 1fr; } }
+
+/* =====================  v6 — doodles instead of stickers  ===================== */
+.doodles { position: relative; width: 100%; height: 190px; margin: .4rem 0 1.4rem; }
+.doodles.side { height: 200px; max-width: 280px; margin: 1.4rem auto 0; }
+.doodles.fill { height: 220px; margin: 0; }
+.doodles .deco { position: absolute; width: 30px; height: 30px; transform: translate(-50%, -50%); animation: twinkle 3.2s ease-in-out infinite; }
+.doodles .heart { clip-path: path("M15 27 C-6 13 2 -3 15 6 C28 -3 36 13 15 27Z"); }
+.doodles .squiggle { width: 96px !important; height: 44px !important; }
+@keyframes twinkle { 50% { transform: translate(-50%, -50%) scale(1.12) rotate(8deg); opacity: .85; } }
+.reel-side { width: 100%; }
+
+/* comics stickers: little bounce on hover */
+.sticker-bounce { pointer-events: auto; cursor: default; transform: none; transition: transform .2s; }
+.sticker-bounce:hover { animation: bounce .7s ease; }
+@keyframes bounce {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-14px) scale(1.06, .96); }
+  55% { transform: translateY(0) scale(.96, 1.04); }
+  75% { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+.h-star { color: #f3b6d9; font-size: .9em; }
+@media (prefers-reduced-motion: reduce) { .doodles .deco, .sticker-bounce:hover { animation: none; } }
+.extras .gcol > .sticker-bounce { width: min(92%, 340px); margin-top: .6rem; }

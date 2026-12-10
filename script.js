@@ -50,16 +50,35 @@ $$("[data-gallery]").forEach((g) => {
 
 // lay gallery cards out in columns, left-to-right, so the first pieces
 // listed appear across the top row (CSS columns would read top-to-bottom)
-const STICKERS = ["stk-john", "stk-rose", "stk-greaser", "stk-logo", "stk-grass"];
-let _stk = 0;
-function sticker(cls = "") {
-  const name = STICKERS[_stk++ % STICKERS.length];
+// doodle icons (stars, hearts, squiggles) like on my Readymag site
+const DOODLE_COLORS = ["#f08bd0", "#c69af0", "#7cc3ef", "#f3d36b", "#9ccc6a", "#ff9db8"];
+const DOODLE_SETS = [
+  [["star", 18, 22, 40], ["heart", 58, 12, 30], ["squiggle", 30, 62, 0], ["star", 74, 58, 26], ["heart", 12, 74, 24]],
+  [["heart", 22, 20, 34], ["star", 64, 30, 44], ["star", 18, 66, 24], ["squiggle", 46, 72, 0], ["heart", 78, 78, 22]],
+  [["squiggle", 12, 18, 0], ["star", 66, 14, 30], ["heart", 40, 46, 38], ["star", 80, 70, 22], ["star", 16, 76, 30]],
+];
+let _dd = 0;
+function doodles(cls = "") {
+  const box = document.createElement("div");
+  box.className = "doodles " + cls;
+  box.setAttribute("aria-hidden", "true");
+  const set = DOODLE_SETS[_dd % DOODLE_SETS.length];
+  set.forEach(([shape, x, y, size], i) => {
+    const d = document.createElement("span");
+    d.className = "deco " + shape;
+    d.style.cssText = `left:${x}%;top:${y}%;--c:${DOODLE_COLORS[(i + _dd) % DOODLE_COLORS.length]};` +
+      (size ? `width:${size}px;height:${size}px;` : "") + `animation-delay:${(i * 0.4).toFixed(1)}s`;
+    box.appendChild(d);
+  });
+  _dd++;
+  return box;
+}
+function stickerImg(name) {
   const im = new Image();
-  im.src = W(name, name === "me");
+  im.src = W(name, false);
   im.alt = "";
-  im.className = "filler " + cls;
+  im.className = "filler sticker-bounce";
   im.setAttribute("aria-hidden", "true");
-  im.style.setProperty("--tilt", (Math.random() * 10 - 5).toFixed(1) + "deg");
   return im;
 }
 const ratio = (name) => (typeof DIMS !== "undefined" && DIMS[String(name).replace(/\.\w+$/, "")]) || 0.8;
@@ -88,7 +107,7 @@ function layoutGallery(g) {
   });
   cards.forEach((c) => { if (c.hidden) cols[0].appendChild(c); });
   const tallest = Math.max(...hgt);
-  if (n > 1) hgt.forEach((h, i) => { if (tallest - h > 220) cols[i].appendChild(sticker("in-col")); });
+  if (n > 1) hgt.forEach((h, i) => { if (tallest - h > 220) cols[i].appendChild(g._filler ? g._filler() : doodles("in-col")); });
   g.replaceChildren(...cols);
 }
 function layoutVisible() {
@@ -160,10 +179,10 @@ const comicsEl = $("[data-comics]");
   $(".comic-cover", a).addEventListener("click", () => openLightbox([{ file: c.cover, title: c.title }], 0));
   const cs = $(".comic-stickers", a);
   ["stk-logo", "stk-greaser", "stk-john", "stk-rose"].forEach((n) => {
-    const im = new Image(); im.src = W(n, false); im.alt = ""; im.className = "filler";
-    im.style.setProperty("--tilt", (Math.random() * 12 - 6).toFixed(1) + "deg"); cs.appendChild(im);
+    cs.appendChild(stickerImg(n));
   });
   const ex = $(".extras", a);
+  ex._filler = () => stickerImg("stk-grass");
   c.extras.forEach((it, i) => ex.appendChild(pinCard(it, c.extras, i)));
   const strip = $(".strip", a);
   c.pages.forEach((p, i) => {
@@ -249,7 +268,7 @@ CONTENT.installations.forEach((p) => {
     f.addEventListener("click", () => openLightbox(list, i));
     photos.appendChild(f);
   });
-  $(".inst-side", a).appendChild(sticker("side"));
+  $(".inst-side", a).appendChild(doodles("side"));
   instEl.appendChild(a);
 });
 
@@ -278,6 +297,8 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") step(1);
   if (e.key === "ArrowLeft") step(-1);
 });
+
+$$("[data-doodles]").forEach((el) => el.appendChild(doodles("fill")));
 
 // ---------- cover <-> folder + tab routing ----------
 const cover = $("#cover");
