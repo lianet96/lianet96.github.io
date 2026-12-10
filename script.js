@@ -50,27 +50,30 @@ $$("[data-gallery]").forEach((g) => {
 
 // lay gallery cards out in columns, left-to-right, so the first pieces
 // listed appear across the top row (CSS columns would read top-to-bottom)
-// doodle icons (stars, hearts, squiggles) like on my Readymag site
-const DOODLE_COLORS = ["#f08bd0", "#c69af0", "#7cc3ef", "#f3d36b", "#9ccc6a", "#ff9db8"];
-const DOODLE_SETS = [
-  [["star", 18, 22, 40], ["heart", 58, 12, 30], ["squiggle", 30, 62, 0], ["star", 74, 58, 26], ["heart", 12, 74, 24]],
-  [["heart", 22, 20, 34], ["star", 64, 30, 44], ["star", 18, 66, 24], ["squiggle", 46, 72, 0], ["heart", 78, 78, 22]],
-  [["squiggle", 12, 18, 0], ["star", 66, 14, 30], ["heart", 40, 46, 38], ["star", 80, 70, 22], ["star", 16, 76, 30]],
+// ---------- icons (stars, hearts, curls) placed like on my Readymag site ----------
+const PAL = { pink: "#f08bd0", lilac: "#c69af0", blue: "#7cc3ef", yellow: "#f3d36b", green: "#9ccc6a", rose: "#ff9db8", red: "#e0566f" };
+// icon(shape, css position, size, color, rotation, extra classes)
+function icon(shape, pos, size, color, rot = 0, cls = "") {
+  const i = document.createElement("span");
+  i.className = `ic ${shape} ${cls}`;
+  i.setAttribute("aria-hidden", "true");
+  i.style.cssText = pos + `;--s:${size}px;--c:${PAL[color] || color};--r:${rot}deg`;
+  return i;
+}
+function addIcons(el, list) { list.forEach((a) => el.appendChild(icon(...a))); }
+
+// a small, loose scatter for the rare gap at the end of a gallery column
+let _gf = 0;
+const GAP_SETS = [
+  [["curl", "left:14%;top:18%", 26, "blue", -10], ["star", "left:64%;top:10%", 26, "yellow", 12, "twinkle"], ["heart", "left:44%;top:62%", 24, "pink", -8]],
+  [["star", "left:20%;top:20%", 30, "lilac", -6, "twinkle"], ["heart", "left:66%;top:34%", 22, "rose", 10], ["curl", "left:30%;top:64%", 24, "green", 6]],
+  [["heart", "left:22%;top:16%", 26, "red", -12], ["curl", "left:46%;top:40%", 26, "pink", 4], ["star", "left:18%;top:66%", 22, "blue", 18, "twinkle"]],
 ];
-let _dd = 0;
-function doodles(cls = "") {
+function doodles() {
   const box = document.createElement("div");
-  box.className = "doodles " + cls;
+  box.className = "gap-fill";
   box.setAttribute("aria-hidden", "true");
-  const set = DOODLE_SETS[_dd % DOODLE_SETS.length];
-  set.forEach(([shape, x, y, size], i) => {
-    const d = document.createElement("span");
-    d.className = "deco " + shape;
-    d.style.cssText = `left:${x}%;top:${y}%;--c:${DOODLE_COLORS[(i + _dd) % DOODLE_COLORS.length]};` +
-      (size ? `width:${size}px;height:${size}px;` : "") + `animation-delay:${(i * 0.4).toFixed(1)}s`;
-    box.appendChild(d);
-  });
-  _dd++;
+  addIcons(box, GAP_SETS[_gf++ % GAP_SETS.length]);
   return box;
 }
 function stickerImg(name) {
@@ -268,7 +271,7 @@ CONTENT.installations.forEach((p) => {
     f.addEventListener("click", () => openLightbox(list, i));
     photos.appendChild(f);
   });
-  $(".inst-side", a).appendChild(doodles("side"));
+  
   instEl.appendChild(a);
 });
 
@@ -298,7 +301,63 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") step(-1);
 });
 
-$$("[data-doodles]").forEach((el) => el.appendChild(doodles("fill")));
+// ---- accents, mirroring the Readymag layout ----
+// page titles: a star tucked on the top-left corner, a curl trailing off the right
+$$(".page .torn").forEach((t, i) => addIcons(t, [
+  ["star", "left:-14px;top:-14px", 30, ["yellow", "lilac", "pink", "blue", "green"][i % 5], -12, "twinkle"],
+  ["curl", "right:-74px;top:30%", 22, ["blue", "pink", "green", "lilac", "rose"][i % 5], i % 2 ? 8 : -8],
+]));
+// about polaroid: stars sprinkled over the photo corners (like the photo on page 2)
+const pol = $("#about .polaroid");
+pol && addIcons(pol, [
+  ["star", "right:-12px;top:20px", 34, "pink", 10, "twinkle"], ["star", "right:20px;top:-14px", 22, "lilac", -8],
+  ["star", "left:-14px;bottom:70px", 26, "green", 14], ["curl", "left:-30px;bottom:-22px", 22, "green", -14],
+]);
+// small heads-up icons beside sub-headings
+$$(".label.center").forEach((l, i) => addIcons(l, [
+  i % 2 ? ["heart", "right:-34px;top:-8px", 22, "red", 12] : ["curl", "left:-66px;top:-6px", 18, "blue", -16],
+]));
+// a few icons peeking over the left/right edges of each panel
+const EDGE = {
+  about:        [["heart", "left:-16px;top:6%", 30, "blue", -10], ["star", "right:-16px;top:34%", 30, "lilac", 12, "twinkle"], ["curl", "left:-40px;top:62%", 24, "blue", 70], ["heart", "right:-14px;top:82%", 24, "rose", 8]],
+  character:    [["star", "left:-16px;top:18%", 30, "yellow", -8, "twinkle"], ["heart", "right:-14px;top:44%", 26, "pink", 10], ["curl", "left:-42px;top:78%", 22, "lilac", 70]],
+  storyboards:  [["heart", "right:-14px;top:12%", 26, "red", 12], ["star", "left:-16px;top:46%", 30, "blue", -10, "twinkle"], ["star", "right:-14px;top:80%", 24, "yellow", 6]],
+  backgrounds:  [["curl", "right:-44px;top:20%", 24, "green", -70], ["star", "left:-16px;top:52%", 28, "pink", 10, "twinkle"], ["heart", "right:-14px;top:84%", 24, "lilac", -8]],
+  illustrations:[["star", "left:-16px;top:10%", 30, "lilac", -6, "twinkle"], ["heart", "right:-14px;top:30%", 26, "pink", 10], ["curl", "left:-42px;top:58%", 22, "blue", 70], ["star", "right:-16px;top:84%", 28, "yellow", 12]],
+  comics:       [["heart", "left:-14px;top:22%", 28, "red", -10], ["star", "right:-16px;top:58%", 30, "lilac", 8, "twinkle"]],
+  films:        [["star", "left:-16px;top:14%", 30, "yellow", 10, "twinkle"], ["curl", "right:-44px;top:42%", 22, "pink", -70], ["heart", "left:-14px;top:78%", 26, "lilac", 8]],
+  fineart:      [["heart", "left:-14px;top:12%", 28, "rose", 8], ["star", "left:-16px;top:40%", 28, "blue", -10, "twinkle"], ["curl", "right:-42px;top:70%", 22, "green", -70]],
+  resume:       [["star", "left:-16px;top:20%", 30, "pink", -8, "twinkle"], ["heart", "right:-14px;top:60%", 26, "blue", 10]],
+};
+Object.entries(EDGE).forEach(([id, list]) => {
+  const p = document.getElementById(id);
+  p && addIcons(p, list.map((a) => { const b = [...a]; b[5] = ((b[5] || "") + " edge").trim(); return b; }));
+});
+// the occasional star or heart on the corner of a piece (not every card)
+function cornerIcons(root) {
+  $$(".pin-card", root).forEach((c, i) => {
+    if (i % 5 !== 2 || c._ic) return;
+    c._ic = 1;
+    addIcons(c, [[i % 2 ? "heart" : "star", "right:-12px;bottom:34px", 24, ["pink", "lilac", "blue", "yellow"][i % 4], 12]]);
+  });
+}
+$$(".gallery").forEach(cornerIcons);
+// reel: a star and a curl framing the video
+const reel = $(".reel");
+reel && addIcons(reel, [["star", "left:-26px;top:30px", 34, "yellow", -10, "twinkle"], ["curl", "right:-60px;bottom:40px", 24, "pink", -20], ["heart", "right:-18px;top:-14px", 26, "red", 14]]);
+// installation concept notes: a heart pinned to the corner
+$$(".installation .inst-side .card").forEach((c, i) => addIcons(c, [["star", "right:-12px;top:-12px", 26, i ? "yellow" : "lilac", 10, "twinkle"]]));
+// fill the space under each concept note so the right column doesn't end abruptly
+function fillInstallations() { $$(".installation").forEach((inst) => {
+  const side = $(".inst-side", inst), photos = $(".inst-photos", inst);
+  if (!side || !photos) return;
+  requestAnimationFrame(() => setTimeout(() => {
+    const spare = photos.offsetHeight - side.offsetHeight;
+    if (spare > 160 && !side._filled) { side._filled = 1; const g = doodles(); g.style.height = Math.min(spare - 20, 260) + "px"; g.style.width = "100%"; side.appendChild(g); }
+  }, 400));
+}); }
+window.addEventListener("fineart-shown", () => setTimeout(fillInstallations, 300));
+window.addEventListener("load", () => { if (location.hash === "#fineart") fillInstallations(); });
 
 // ---------- cover <-> folder + tab routing ----------
 const cover = $("#cover");
@@ -313,6 +372,7 @@ function show(id) {
   pages.forEach((p) => (p.hidden = p.id !== id));
   tabs.forEach((t) => t.classList.toggle("active", t.getAttribute("href") === "#" + id));
   layoutVisible();
+  if (id === "fineart") window.dispatchEvent(new Event("fineart-shown"));
   requestAnimationFrame(() => window.scrollTo(0, 0));
 }
 function route() {

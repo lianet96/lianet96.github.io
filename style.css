@@ -629,3 +629,31 @@ body {
 .h-star { color: #f3b6d9; font-size: .9em; }
 @media (prefers-reduced-motion: reduce) { .doodles .deco, .sticker-bounce:hover { animation: none; } }
 .extras .gcol > .sticker-bounce { width: min(92%, 340px); margin-top: .6rem; }
+
+/* =====================  v7 — icons placed like the Readymag site  ===================== */
+/* one icon set, used everywhere: soft rounded star, plump heart, curly ribbon */
+.deco, .ic { position: absolute; background: var(--c, #f08bd0); clip-path: none !important; border: 0 !important;
+  -webkit-mask: var(--shape) center / contain no-repeat; mask: var(--shape) center / contain no-repeat;
+  pointer-events: none; z-index: 3; transform: rotate(var(--r, 0deg)); }
+.deco::before, .deco::after { content: none !important; }
+.star  { --shape: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%208%20L61%2036%20L91%2038%20L68%2058%20L76%2088%20L50%2071%20L24%2088%20L32%2058%20L9%2038%20L39%2036%20Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2712%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E");  width: var(--s, 30px) !important; height: var(--s, 30px) !important; }
+.heart { --shape: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%2088%20C14%2062%204%2042%2014%2024%20C24%208%2044%2010%2050%2028%20C56%2010%2076%208%2086%2024%20C96%2042%2086%2062%2050%2088Z%27%20fill%3D%27black%27/%3E%3C/svg%3E"); width: var(--s, 28px) !important; height: var(--s, 28px) !important; }
+.squiggle, .curl { --shape: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%2060%27%3E%3Cpath%20d%3D%27M6%2046%20C18%2010%2040%208%2038%2028%20C36%2046%2016%2040%2026%2024%20C36%208%2058%2010%2060%2030%20C62%2048%2042%2044%2050%2028%20C58%2012%2084%2012%2086%2030%20C88%2046%2068%2044%2076%2028%20C84%2014%20104%2014%20114%2020%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%278%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E"); width: calc(var(--s, 30px) * 3) !important; height: calc(var(--s, 30px) * 1.5) !important; border-radius: 0; }
+.ic.twinkle { animation: tw 4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes tw { 50% { transform: rotate(calc(var(--r, 0deg) + 10deg)) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .ic.twinkle { animation: none; } }
+
+/* old cluster style no longer used */
+.doodles { display: none !important; }
+
+/* panels let edge icons peek over the border */
+.folder__body { overflow: visible; }
+.page { position: relative; }
+.torn, .label, .polaroid, .pin-card, .board-set, .highlight-card, .bio, .resume-frame, .reel, .installation .card { position: relative; }
+.gap-fill { position: relative; height: 150px; margin: .2rem 0 1.2rem; }
+@media (max-width: 760px) { .ic.edge { display: none; } .gap-fill { height: 90px; } }
+
+.reel { max-width: 780px; margin: 0 auto 1rem; }
+
+.page .torn .curl { --s: 26px; }
+.inst-side .gap-fill { margin-top: 1rem; }
