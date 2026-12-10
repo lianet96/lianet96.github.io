@@ -459,6 +459,8 @@ function show(id) {
   portfolio.hidden = false;
   pages.forEach((p) => (p.hidden = p.id !== id));
   tabs.forEach((t) => t.classList.toggle("active", t.getAttribute("href") === "#" + id));
+  const act = tabs.find((t) => t.classList.contains("active"));
+  act && act.scrollIntoView({ inline: "center", block: "nearest" });
   layoutVisible();
   if (id === "fineart") window.dispatchEvent(new Event("fineart-shown"));
   requestAnimationFrame(() => window.scrollTo(0, 0));
