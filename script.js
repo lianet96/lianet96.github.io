@@ -104,7 +104,31 @@ const ratio = (name) => (typeof DIMS !== "undefined" && DIMS[String(name).replac
 // balanced masonry: each card goes into the shortest column (keeps rough
 // left-to-right order), then any leftover gap at the bottom of a column is
 // filled with one of my character stickers
+// justified rows: every row spans the full width, so there are no gaps at the bottom
+function layoutRows(g) {
+  const cards = g._cards || (g._cards = [...g.querySelectorAll(".pin-card")]);
+  const W = g.clientWidth, gap = 22, target = W < 700 ? 150 : 300;
+  const ar = (c) => 1 / ratio(c.dataset.file);
+  const rows = []; let row = [], sum = 0;
+  cards.forEach((c) => {
+    row.push(c); sum += ar(c);
+    if (sum * target + gap * (row.length - 1) >= W) { rows.push(row); row = []; sum = 0; }
+  });
+  if (row.length) {
+    // avoid a lonely last piece: borrow one from the previous row
+    if (row.length === 1 && rows.length && rows[rows.length - 1].length > 2) row.unshift(rows[rows.length - 1].pop());
+    rows.push(row);
+  }
+  const els = rows.map((r) => {
+    const d = document.createElement("div");
+    d.className = "jrow";
+    r.forEach((c) => { c.style.setProperty("--ar", ar(c).toFixed(3)); d.appendChild(c); });
+    return d;
+  });
+  g.replaceChildren(...els);
+}
 function layoutGallery(g) {
+  if (g.classList.contains("gallery--rows")) return layoutRows(g);
   const cards = g._cards || (g._cards = [...g.querySelectorAll(".pin-card")]);
   const min = g.classList.contains("gallery--wide") ? 380 : 250;
   const gap = 24;

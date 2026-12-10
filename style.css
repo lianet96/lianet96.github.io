@@ -712,3 +712,10 @@ body {
 
 .pena-birth .pena-pics { grid-template-columns: 0.8fr 1.6fr; }
 .pena-birth .pena-pics .taped:first-child { grid-column: 1; grid-row: 1 / span 2; }
+
+/* paintings: justified rows */
+.gallery--rows { display: block; }
+.jrow { display: flex; gap: 22px; margin-bottom: 6px; align-items: stretch; }
+.jrow .pin-card { flex: var(--ar) 1 0; min-width: 0; margin: 14px 0 1.2rem; transform: rotate(var(--tilt)); }
+.jrow .pin-card img { width: 100%; aspect-ratio: var(--ar); object-fit: cover; }
+@media (max-width: 560px) { .jrow { gap: 12px; } .jrow .pin-card figcaption { font-size: .8rem; } }
