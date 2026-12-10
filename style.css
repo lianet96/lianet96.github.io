@@ -533,3 +533,75 @@ dialog#lightbox img { border-radius: var(--r-md); }
 }
 .page { scroll-margin-top: 90px; }
 .tape-title .role span { white-space: nowrap; }
+
+/* =====================  v5 — calmer surfaces + fillers  ===================== */
+/* page background: soft pink with a faint dot texture instead of ruled lines */
+body {
+  background: radial-gradient(rgba(176, 85, 154, .14) 1.2px, transparent 1.6px) 0 0 / 22px 22px, #fbc6e1;
+}
+/* section panels: solid soft tints (no stripes) */
+.stripes-cream  { background: #fff4ea; }
+.stripes-pink   { background: #fde8f2; }
+.stripes-lav    { background: #f1eafb; }
+.stripes-mint   { background: #e7f6f0; }
+.stripes-blue   { background: #e4f4fb; }
+.stripes-green  { background: #eef7e2; }
+.stripes-yellow { background: #fff6dc; }
+.corkboard      { background: #f3ebfa; }
+/* keep the playful stripes only on the cover folder, softened */
+.folder--cover .folder__body {
+  background: repeating-linear-gradient(90deg, #fff4ea 0 34px, #efe6fa 34px 68px);
+}
+/* headings & labels: clean solid chips */
+.torn, .socials h3, .icons { background: #fff; }
+.intro { background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.05); }
+
+/* footer: no stripes, one tidy card */
+.socials { position: relative; margin-top: 3rem; }
+.socials h3 { border-radius: var(--r-lg) var(--r-lg) 0 0; padding: .9rem 2.5rem .3rem; box-shadow: none; }
+.icons { border-radius: var(--r-lg); padding: 1rem 1.6rem 1.3rem; box-shadow: var(--shadow); gap: .7rem; }
+.footer-stk { display: block; width: 170px; margin: 0 auto -18px; position: relative; z-index: 2; filter: drop-shadow(0 6px 10px rgba(0,0,0,.15)); }
+
+/* sticker fillers */
+.filler { display: block; width: min(78%, 240px); margin: .4rem auto 1.4rem; transform: rotate(var(--tilt));
+  filter: drop-shadow(0 8px 12px rgba(80, 30, 70, .18)); pointer-events: none; }
+.filler.side { width: min(60%, 220px); margin-top: 1.6rem; }
+.inst-side { display: flex; flex-direction: column; align-items: center; }
+.inst-side .card { align-self: stretch; }
+
+/* films: two films side by side, reel framed by stickers */
+.films { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; margin: 0 auto; }
+.reel-wrap { display: grid; grid-template-columns: 1fr minmax(0, 760px) 1fr; align-items: center; gap: 1rem; }
+.reel-stk { width: 100%; max-width: 150px; justify-self: center; filter: drop-shadow(0 8px 12px rgba(0,0,0,.16)); }
+.reel-stk.l { transform: rotate(-8deg); } .reel-stk.r { transform: rotate(7deg); }
+
+/* comics: sticker cluster fills the space beside the blurb */
+.comic-top { grid-template-columns: minmax(220px, 320px) 1fr; }
+.comic-top .card { grid-column: 2; }
+.comic-stickers { grid-column: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; align-items: center; margin-top: -0.5rem; }
+.comic-stickers .filler { width: 100%; margin: 0; }
+.comic-cover { grid-row: span 2; }
+
+/* storyboards: as many columns as pages (max 3) so there's never a lone orphan */
+.board-pages { grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); }
+.board-pages:has(> :only-child) { grid-template-columns: minmax(0, 900px); }
+
+@media (max-width: 900px) {
+  .board-pages { grid-template-columns: 1fr; }
+  .reel-wrap { grid-template-columns: 1fr; }
+  .reel-stk { display: none; }
+}
+@media (max-width: 760px) {
+  .films { grid-template-columns: 1fr; }
+  .comic-top .card, .comic-stickers { grid-column: 1; }
+  .comic-cover { grid-row: auto; }
+  .footer-stk { width: 130px; }
+}
+/* v5 fixes */
+.reel-wrap { grid-template-columns: 130px minmax(0, 1fr) 130px; max-width: 1040px; margin: 0 auto; }
+.reel { max-width: none; width: 100%; }
+.inst-photos .taped:first-child:nth-last-child(2) { grid-column: auto; }
+.inst-photos .taped:first-child:nth-last-child(2) ~ .taped img,
+.inst-photos .taped:first-child:nth-last-child(2) img { aspect-ratio: 3/4; object-fit: cover; }
+.board-pages:has(> :only-child) { grid-template-columns: minmax(0, 720px); }
+@media (max-width: 900px) { .reel-wrap { grid-template-columns: 1fr; } }
