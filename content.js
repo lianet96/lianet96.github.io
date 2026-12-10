@@ -165,14 +165,8 @@ const CONTENT = {
     final: ["pena-final-1", "pena-blue-install", "pena-final-light", "pena-final-detail", "inst-pena-02", "pena-artist"],
   },
 
-  installations: [
-    {
-      title: "BFA Installation",
-      subtitle: "Hair curtain + projection",
-      text: "A walk-through room of hanging synthetic hair lit by projected light — soft, uncanny and intimate. Shown here as the concept render and the built installation.",
-      images: ["3d-bfa-hair-room", "inst-hair-1", "inst-hair-2"],
-    },
-  ],
+  installations: [],
+
 
 
   /* ---------- FINE ART: PAINTING & PRINT ---------- */
