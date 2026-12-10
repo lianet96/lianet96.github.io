@@ -16,12 +16,14 @@ Scrapbook-style portfolio for Lianet Rodriguez (Pastel Prizm), hosted free on Gi
 
 | Section | Where to edit in `content.js` |
 |---|---|
-| Illustrations (with filter chips) | `illustrations` — `group` is `originals`, `merboys`, `fanart` or `backgrounds` |
+| About page highlights | `highlights` |
+| Character Design | `characterDesign` |
+| Storyboards | `storyboards` — one entry per board set, with its pages |
+| Backgrounds & 3D | `backgrounds` |
+| Illustration (with filter chips) | `illustrations` — `group` is `originals`, `merboys` or `fanart` |
 | Comics | `comics` — cover, extras and the page list |
-| Films | `films` — paste the YouTube ID or link |
-| Animation loops | `animations` — mp4 files in `images/anim/` |
-| Installations | `installations` |
-| Paintings | `paintings` |
+| Animation & Film | `films` (YouTube ID or link), `animations` (mp4 loops in `images/anim/`), `filmStills` |
+| Fine Art | `installations` and `paintings` |
 | Resume | replace `resume.pdf` |
 
 ## Previous site

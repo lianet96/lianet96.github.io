@@ -1,7 +1,7 @@
 // ---------- helpers ----------
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const tilt = () => (Math.random() * 5 - 2.5).toFixed(1) + "deg";
+const tilt = () => (Math.random() * 2 - 1).toFixed(1) + "deg";
 const W = (name, small) => /\.(jpe?g|png|gif|webp)$/i.test(name)
   ? `images/work/${name}`
   : `images/work/${name}${small ? "-sm" : ""}.webp`;
@@ -59,6 +59,34 @@ $$("[data-filter-for]").forEach((bar) => {
   });
 });
 
+// ---------- highlights (about page) ----------
+const hl = $("[data-highlights]");
+(CONTENT.highlights || []).forEach((it) => {
+  const a = document.createElement("a");
+  a.className = "highlight-card";
+  a.href = it.link;
+  a.appendChild(img(it.file, it.title));
+  a.insertAdjacentHTML("beforeend", `<span>${it.title} →</span>`);
+  hl && hl.appendChild(a);
+});
+
+// ---------- storyboards ----------
+const boardsEl = $("[data-boards]");
+(CONTENT.storyboards || []).forEach((b) => {
+  const sec = document.createElement("article");
+  sec.className = "board-set";
+  sec.innerHTML = `<div class="board-head"><h3>${b.title}</h3><p>${b.text || ""}</p></div><div class="board-pages"></div>`;
+  const wrap = $(".board-pages", sec);
+  b.pages.forEach((p, i) => {
+    const f = document.createElement("figure");
+    f.className = "board-page";
+    f.appendChild(img(p.file, p.title));
+    f.addEventListener("click", () => openLightbox(b.pages, i));
+    wrap.appendChild(f);
+  });
+  boardsEl && boardsEl.appendChild(sec);
+});
+
 // ---------- comics ----------
 const comicsEl = $("[data-comics]");
 (CONTENT.comics || []).forEach((c) => {
@@ -70,7 +98,7 @@ const comicsEl = $("[data-comics]");
       <div class="card notebook">
         <h3 class="comic-title">${c.title}</h3>
         <p>${c.blurb}</p>
-        <button class="button read">📖 Read the pages</button>
+        <button class="button read">Read the pages</button>
       </div>
     </div>
     <div class="gallery gallery--wide extras"></div>
@@ -82,12 +110,13 @@ const comicsEl = $("[data-comics]");
   const strip = $(".strip", a);
   c.pages.forEach((p, i) => {
     const pi = img(p, `${c.title} — page ${i + 1}`, false);
+    pi.loading = "lazy";
     strip.appendChild(pi);
   });
   $(".read", a).addEventListener("click", (e) => {
     const r = $(".reader", a);
     r.hidden = !r.hidden;
-    e.target.textContent = r.hidden ? "📖 Read the pages" : "✕ Close the pages";
+    e.target.textContent = r.hidden ? "Read the pages" : "Close the pages";
     if (!r.hidden) r.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   comicsEl.appendChild(a);

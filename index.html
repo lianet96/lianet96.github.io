@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lianet Rodriguez — Illustrator &amp; Filmmaker</title>
-  <meta property="og:title" content="Lianet Rodriguez — Illustrator &amp; Filmmaker" />
-  <meta property="og:image" content="images/work/asu-cover.webp" />
+  <title>Lianet Rodriguez — Character Design · Storyboard · 2D Animation</title>
+  <meta property="og:title" content="Lianet Rodriguez — Character Design · Storyboard · 2D Animation" />
+  <meta property="og:image" content="images/work/cd-john-white.webp" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E" />
-  <meta name="description" content="Portfolio of Lianet Rodriguez, a Cuban-American illustrator and filmmaker based in South Florida." />
+  <meta name="description" content="Portfolio of Lianet Rodriguez (Pastel Prizm): character design, storyboards, backgrounds, 2D animation, comics and illustration. Miami, FL." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Gaegu:wght@400;700&family=Playfair+Display:ital@0;1&family=Rubik+Bubbles&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -22,6 +22,7 @@
       <div class="folder__body stripes-cream">
         <div class="tape-title">
           <h1>Lianet R.</h1>
+          <p class="role">Character Design · Storyboard · 2D Animation</p>
         </div>
 
         <button class="sticky-note" id="openFolder" aria-label="Open portfolio">
@@ -29,9 +30,8 @@
           <span class="highlight">FOLDER!</span>
         </button>
 
-        <!-- character stickers: drop your own PNGs in images/ with these names -->
         <img class="sticker-img s1" src="images/work/me-sm.webp" alt="" onerror="this.remove()" />
-        <img class="sticker-img s2" src="images/work/fan-mitsuri-sticker-sm.webp" alt="" onerror="this.remove()" />
+        <img class="sticker-img s2" src="images/work/cd-john-white-sm.webp" alt="" onerror="this.remove()" />
         <img class="sticker-img s3" src="images/work/asu-stickers-sm.webp" alt="" onerror="this.remove()" />
 
         <span class="deco star" style="--c:#c7e37a; top:14%; left:30%"></span>
@@ -54,74 +54,97 @@
     <div class="paperclip paperclip--main" aria-hidden="true"></div>
 
     <nav class="tabs" aria-label="Portfolio sections">
-      <a href="#about" class="tab" style="--tab:#fdebd8; --ink:#c8323f">About me</a>
-      <a href="#illustrations" class="tab" style="--tab:#d9a6f2; --ink:#fff">Illustrations</a>
-      <a href="#comics" class="tab" style="--tab:#f6a5cf; --ink:#fff">Comics</a>
-      <a href="#films" class="tab" style="--tab:#83d6ec; --ink:#fff">Films</a>
-      <a href="#installations" class="tab" style="--tab:#bfe48a; --ink:#fff">Installations</a>
-      <a href="#paintings" class="tab" style="--tab:#ffd65c; --ink:#fff">Paintings</a>
-      <a href="#resume" class="tab" style="--tab:#fdebd8; --ink:#c8323f">Resume</a>
+      <a href="#about" class="tab" style="--tab:#fdebd8">About</a>
+      <a href="#character" class="tab" style="--tab:#f6a5cf">Character Design</a>
+      <a href="#storyboards" class="tab" style="--tab:#c9a0f3">Storyboards</a>
+      <a href="#films" class="tab" style="--tab:#83d6ec">Animation &amp; Film</a>
+      <a href="#backgrounds" class="tab" style="--tab:#9fd8c4">Backgrounds &amp; 3D</a>
+      <a href="#illustrations" class="tab" style="--tab:#d9a6f2">Illustration</a>
+      <a href="#comics" class="tab" style="--tab:#ffb3c7">Comics</a>
+      <a href="#fineart" class="tab" style="--tab:#bfe48a">Fine Art</a>
+      <a href="#resume" class="tab" style="--tab:#ffd65c">Resume</a>
     </nav>
 
     <!-- ABOUT -->
     <section id="about" class="page folder__body stripes-cream">
       <div class="about-grid">
         <figure class="polaroid">
-          <img src="images/work/me.webp" alt="Photo of Lianet Rodriguez" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'add your photo'}))" />
-          <figcaption>Illustrator<br />&amp;<br />Film maker</figcaption>
-          <span class="deco star" style="--c:#f08bd0; top:6%; right:14%"></span>
-          <span class="deco star" style="--c:#a98af2; top:28%; right:4%"></span>
-          <span class="deco star" style="--c:#7fb85a; bottom:14%; left:6%"></span>
-          <span class="deco star" style="--c:#7cc3ef; bottom:10%; right:8%"></span>
+          <img src="images/work/me.webp" alt="Cartoon self-portrait of Lianet Rodriguez" />
+          <figcaption>Lianet Rodriguez<br /><span>aka Pastel Prizm</span></figcaption>
         </figure>
 
-        <div class="card notebook bio">
-          <h2 class="name"><span class="w">LIANET</span> <span class="w">R<span class="heart-o">♥</span>DRIGUEZ</span></h2>
-          <p>I'm a Cuban-American illustrator and filmmaker based in South Florida. I make work about intimacy, identity, and the things we inherit emotionally — using illustration, comics, animation, film and installation as storytelling tools. I also draw as <b>Pastel Prizm</b>: pastel-goth characters, comics and fan art.</p>
-        </div>
-
-        <div class="contact">
-          <h3 class="label pink">Contact</h3>
-          <div class="card notebook">
-            <p class="big">📍 Miami, FL</p>
-            <p>✉️ <a href="mailto:Lianetik96@gmail.com">Lianetik96@gmail.com</a></p>
+        <div class="card bio">
+          <p class="eyebrow">Character Designer · Storyboard Artist · 2D Animator</p>
+          <h2 class="name">Hi, I'm Lianet!</h2>
+          <p>I'm a Cuban-American artist in Miami with a BFA in Art &amp; Technology. I design expressive characters, board scenes with clear acting and staging, paint moody backgrounds, and animate in 2D — plus comics, illustration and installation work.</p>
+          <p>I'm drawn to stories about intimacy, identity and the feelings we inherit, told with a pastel-goth sense of humor.</p>
+          <div class="cta-row">
+            <a class="button" href="#character">See my work</a>
+            <a class="button alt" href="#resume">Resume</a>
+            <a class="button ghost" href="mailto:Lianetik96@gmail.com">Email me</a>
           </div>
-        </div>
-
-        <div class="skills">
-          <h3 class="label pink">Skills</h3>
-          <div class="card notebook skill-board">
-            <span class="badge burst pink">Character<br /><b>Design</b></span>
-            <span class="badge ribbon blue">Animation<small>Hand drawn, Puppet, 3D</small></span>
-            <span class="badge burst yellow">Installations</span>
-            <span class="badge arch green"><small>Editing skills</small>VIDEO &amp; PHOTO</span>
-            <span class="badge pill purple">Digital Illustrations</span>
-            <span class="badge tag red">Filmography</span>
-          </div>
+          <p class="avail">Open to studio roles and freelance · Miami, FL &amp; remote</p>
         </div>
       </div>
 
-      <h3 class="label pink center">Software</h3>
-      <div class="card software">
-        <span style="--bg:#8aa4f7">Ps</span>
-        <span style="--bg:#ffd8a0; color:#d9822b">Ai</span>
-        <span style="--bg:#c9a0f3">Pr</span>
-        <span style="--bg:#f6a94a; color:#7a4b1d">Blender</span>
-        <span style="--bg:#b28af7">Ae</span>
-        <span style="--bg:#f6b3c9; color:#7d5378">Procreate</span>
+      <h3 class="label center">Highlights</h3>
+      <div class="highlights" data-highlights></div>
+
+      <h3 class="label center">Skills</h3>
+      <div class="skill-grid">
+        <a class="skill" href="#character" style="--c:#f6a5cf"><b>Character Design</b><span>Turnarounds, expression sheets, casts</span></a>
+        <a class="skill" href="#storyboards" style="--c:#c9a0f3"><b>Storyboarding</b><span>Staging, acting, camera notes</span></a>
+        <a class="skill" href="#films" style="--c:#83d6ec"><b>2D Animation</b><span>Hand-drawn, puppet &amp; 3D</span></a>
+        <a class="skill" href="#backgrounds" style="--c:#9fd8c4"><b>Backgrounds &amp; Color</b><span>Environments, color keys, 3D</span></a>
+        <a class="skill" href="#comics" style="--c:#ffb3c7"><b>Comics</b><span>Writing, layouts, inks</span></a>
+        <a class="skill" href="#films" style="--c:#ffd65c"><b>Film &amp; Editing</b><span>Directing, video &amp; photo editing</span></a>
+        <a class="skill" href="#fineart" style="--c:#bfe48a"><b>Installation</b><span>Projection &amp; mixed media</span></a>
+        <a class="skill" href="#illustrations" style="--c:#d9a6f2"><b>Illustration</b><span>Digital &amp; traditional</span></a>
       </div>
+
+      <h3 class="label center">Software</h3>
+      <div class="software">
+        <span>Procreate</span><span>Photoshop</span><span>Illustrator</span><span>After Effects</span>
+        <span>Premiere Pro</span><span>Blender</span><span>Cinema 4D</span>
+      </div>
+    </section>
+
+    <!-- CHARACTER DESIGN -->
+    <section id="character" class="page folder__body stripes-pink">
+      <div class="page-head">
+        <h2 class="torn">Character Design</h2>
+        <p class="intro">Turnarounds, expression sheets and cast exploration for my original projects.</p>
+      </div>
+      <div class="gallery gallery--wide" data-gallery="characterDesign"></div>
+    </section>
+
+    <!-- STORYBOARDS -->
+    <section id="storyboards" class="page folder__body stripes-lav">
+      <div class="page-head">
+        <h2 class="torn">Storyboards</h2>
+        <p class="intro">Boards for my animated shorts — acting beats, camera moves and timing notes in red.</p>
+      </div>
+      <div class="boards" data-boards></div>
+    </section>
+
+    <!-- BACKGROUNDS -->
+    <section id="backgrounds" class="page folder__body stripes-mint">
+      <div class="page-head">
+        <h2 class="torn">Backgrounds &amp; 3D</h2>
+        <p class="intro">Environments, color keys, layout sketches and 3D renders.</p>
+      </div>
+      <div class="gallery gallery--wide" data-gallery="backgrounds"></div>
     </section>
 
     <!-- ILLUSTRATIONS -->
     <section id="illustrations" class="page folder__body corkboard">
       <div class="page-head">
-        <h2 class="torn">Illustrations</h2>
+        <h2 class="torn">Illustration</h2>
         <div class="chips" data-filter-for="illustrations">
           <button class="chip active" data-group="all">All</button>
           <button class="chip" data-group="originals">Originals</button>
           <button class="chip" data-group="merboys">Merboys</button>
           <button class="chip" data-group="fanart">Fan art</button>
-          <button class="chip" data-group="backgrounds">Backgrounds &amp; 3D</button>
         </div>
       </div>
       <div class="gallery" data-gallery="illustrations"></div>
@@ -138,50 +161,47 @@
     <!-- FILMS -->
     <section id="films" class="page folder__body stripes-blue">
       <div class="page-head">
-        <h2 class="vhs">Films</h2>
+        <h2 class="torn">Animation &amp; Film</h2>
       </div>
-      <div class="films" data-films></div>
-      <h3 class="label pink center">Animation</h3>
+      <h3 class="label center">Hand-drawn animation</h3>
       <div class="loops" data-animations></div>
-      <h3 class="label pink center">Stills</h3>
+      <h3 class="label center">Short films</h3>
+      <div class="films" data-films></div>
+      <h3 class="label center">Stills</h3>
       <div class="gallery gallery--wide" data-gallery="filmStills"></div>
     </section>
 
-    <!-- INSTALLATIONS -->
-    <section id="installations" class="page folder__body stripes-green">
+    <!-- FINE ART -->
+    <section id="fineart" class="page folder__body stripes-green">
       <div class="page-head">
-        <h2 class="torn">Installations</h2>
+        <h2 class="torn">Fine Art</h2>
+        <p class="intro">Installation, painting and print.</p>
       </div>
       <div data-installations></div>
-    </section>
-
-    <!-- PAINTINGS -->
-    <section id="paintings" class="page folder__body stripes-yellow">
-      <div class="page-head">
-        <h2 class="torn">Paintings &amp; Print</h2>
-      </div>
+      <h3 class="label center">Painting &amp; print</h3>
       <div class="gallery" data-gallery="paintings"></div>
     </section>
 
     <!-- RESUME -->
-    <section id="resume" class="page folder__body stripes-cream">
+    <section id="resume" class="page folder__body stripes-yellow">
       <div class="page-head">
         <h2 class="torn">Resume</h2>
       </div>
-      <div class="card notebook resume">
-        <p>Want the full rundown? Download my resume or reach out — I'm open to illustration, film, and teaching work.</p>
-        <a class="button" href="resume.pdf" target="_blank" rel="noopener">⬇ Download resume (PDF)</a>
-        <a class="button alt" href="mailto:Lianetik96@gmail.com">✉ Email me</a>
+      <div class="cta-row center">
+        <a class="button" href="resume.pdf" download>Download PDF</a>
+        <a class="button alt" href="resume.pdf" target="_blank" rel="noopener">Open in new tab</a>
+        <a class="button ghost" href="mailto:Lianetik96@gmail.com">Email me</a>
       </div>
+      <div class="resume-frame"><iframe src="resume.pdf#view=FitH" title="Lianet Rodriguez resume" loading="lazy"></iframe></div>
     </section>
 
     <!-- SOCIALS -->
     <footer class="socials">
-      <h3>socials</h3>
+      <h3>Let's work together</h3>
       <div class="icons">
-          <a href="https://www.instagram.com/pastelprizm/" target="_blank" rel="noopener" aria-label="Instagram" style="--c:#c69af0">IG</a>
-        <a href="https://www.youtube.com/@PastelPrizm" target="_blank" rel="noopener" aria-label="YouTube" style="--c:#d0343f">▶</a>
-        <a href="mailto:Lianetik96@gmail.com" aria-label="Email" style="--c:#f08bd0">✉</a>
+          <a href="https://www.instagram.com/pastelprizm/" target="_blank" rel="noopener" aria-label="Instagram" style="--c:#c69af0">Instagram</a>
+        <a href="https://www.youtube.com/@PastelPrizm" target="_blank" rel="noopener" aria-label="YouTube" style="--c:#d0343f">YouTube</a>
+        <a href="mailto:Lianetik96@gmail.com" aria-label="Email" style="--c:#f08bd0">Lianetik96@gmail.com</a>
       </div>
       <p class="small">© <span id="year"></span> Lianet Rodriguez · Pastel Prizm</p>
     </footer>
@@ -196,7 +216,7 @@
     <p class="caption"></p>
   </dialog>
 
-  <script src="content.js?v=2"></script>
-  <script src="script.js?v=2"></script>
+  <script src="content.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
