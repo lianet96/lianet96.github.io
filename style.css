@@ -726,3 +726,80 @@ html, body { overflow-x: clip; }
 @media (max-width: 1100px) {
   .tabs { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 40px; }
 }
+
+/* =====================  v9 — phone layout, after the Readymag mobile version  ===================== */
+.m-head, .desk { display: none; }
+@media (max-width: 760px) {
+  .portfolio { padding: 1rem .9rem 2rem; }
+  .tabs { display: none; }
+  /* header bar: name + hamburger, sticky at the top like a folder label */
+  .m-head { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 8px; z-index: 50;
+    background: #fff4ea; border-radius: 18px; padding: .65rem 1rem; margin-bottom: .9rem; box-shadow: 0 6px 18px rgba(120,40,90,.16); }
+  .m-name { font-family: var(--bubbly); font-weight: 600; color: var(--red); text-decoration: none; letter-spacing: .08em; font-size: 1.15rem; }
+  .m-heart { color: var(--red); font-size: .95em; }
+  .m-burger { background: none; border: 0; padding: 6px; display: grid; gap: 5px; cursor: pointer; }
+  .m-burger span { display: block; width: 26px; height: 3.5px; border-radius: 3px; background: var(--red); transition: transform .2s, opacity .2s; }
+  .menu-open .m-burger span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+  .menu-open .m-burger span:nth-child(2) { opacity: 0; }
+  .menu-open .m-burger span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+  .m-menu { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: #fff; border-radius: 18px; padding: .8rem;
+    display: grid; gap: .45rem; box-shadow: 0 14px 30px rgba(120,40,90,.22); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .menu-open .m-menu { opacity: 1; transform: none; pointer-events: auto; }
+  .m-menu a { display: block; padding: .6rem 1rem; border-radius: 12px; background: var(--tab, #fdebd8); color: var(--ink); text-decoration: none;
+    font-family: var(--bubbly); font-weight: 600; font-size: 1.05rem; }
+  .m-menu a.active { box-shadow: inset 0 0 0 2.5px var(--red); }
+
+  /* panel: one centered column, cards not edge-to-edge */
+  .folder__body { border-radius: var(--r-lg); padding: 1.3rem 1rem 1.6rem; }
+  .gcol { max-width: 320px; margin: 0 auto; }
+  .gallery, .gallery--wide { gap: 0; }
+  .pin-card { margin-bottom: 1.3rem; }
+  .torn { font-size: 1.7rem; padding: .55rem 1.4rem; }
+  .intro { font-size: .98rem; }
+  .highlights { grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .skill-grid { grid-template-columns: 1fr; }
+  .about-grid { gap: 1.4rem; }
+  .polaroid { max-width: 250px; }
+  .bio { text-align: center; }
+  .cta-row { justify-content: center; }
+  .board-set { padding: 1rem; }
+  .comic-top { gap: 1.2rem; }
+  .loops { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+  .films { max-width: 340px; }
+  .pena-final { grid-template-columns: 1fr 1fr; }
+
+  /* sprinkle icons back in along the edges (they're clipped, never cause sideways scroll) */
+  .ic.edge { display: block; }
+  .ic { --s-scale: .8; }
+
+  /* cover: a little desk scene — paperclips and a pencil above the folder, stickers inside */
+  .cover { padding-top: 120px; position: relative; }
+  .cover > .paperclip { display: none; }
+  .desk { display: block; position: absolute; top: 12px; left: 50%; width: 260px; height: 120px; transform: translateX(-50%); }
+  .clip { position: absolute; width: 22px; height: 54px; border: 4px solid var(--cc); border-radius: 12px; }
+  .clip::after { content: ""; position: absolute; inset: 7px 3px 14px; border: 3.5px solid var(--cc); border-bottom: 0; border-radius: 8px; }
+  .c1 { --cc: #c9a0f0; left: 70px; top: 10px; transform: rotate(-40deg); }
+  .c2 { --cc: #f3b6d9; left: 96px; top: 4px; transform: rotate(-12deg); }
+  .c3 { --cc: #f3d36b; left: 120px; top: 14px; transform: rotate(28deg); }
+  .c4 { --cc: #9fd8c4; left: 82px; top: 40px; transform: rotate(70deg); }
+  .c5 { --cc: #7cc3ef; left: 140px; top: 38px; transform: rotate(-65deg); }
+  .pencil { position: absolute; left: 110px; top: 78px; width: 130px; height: 12px; border-radius: 3px;
+    background: linear-gradient(90deg, #f6c8a4 0 10%, #3a2c4a 10% 12%, #ffd65c 12% 86%, #c0c0c8 86% 92%, #f08bd0 92%);
+    transform: rotate(-18deg); box-shadow: 0 3px 6px rgba(0,0,0,.15);
+    clip-path: polygon(0 50%, 10% 0, 100% 0, 100% 100%, 10% 100%); }
+  .folder--cover { padding-top: 2.6rem; }
+  .folder--cover .folder__body { min-height: 0; padding: 2rem 1rem 2.4rem; gap: 1.3rem; }
+  .folder--cover .sticker-img { display: block; position: absolute; width: 74px; padding: 5px; animation: none; }
+  .folder--cover .s1 { top: auto; bottom: 18px; right: 14px; rotate: 6deg; }
+  .folder--cover .s2 { top: auto; bottom: 26px; left: 12px; rotate: -8deg; }
+  .folder--cover .s3 { display: none; }
+  .folder--cover .deco { display: block; }
+  .sticky-note { width: min(190px, 55vw); margin-bottom: 70px; }
+}
+
+.ic.m-only { display: none; }
+@media (max-width: 760px) {
+  .folder--cover .deco { display: none; }
+  .folder--cover .ic.m-only { display: block; }
+  .desk { left: 46%; }
+}

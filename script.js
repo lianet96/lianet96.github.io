@@ -447,6 +447,34 @@ function fillInstallations() { $$(".installation").forEach((inst) => {
 window.addEventListener("fineart-shown", () => setTimeout(fillInstallations, 300));
 window.addEventListener("load", () => { if (location.hash === "#fineart") fillInstallations(); });
 
+// phone cover: a few icons in clear spots (desktop keeps its own scatter)
+const coverBody = $(".folder--cover .folder__body");
+coverBody && addIcons(coverBody, [
+  ["heart", "left:10%;top:52%", 24, "lilac", -10, "m-only twinkle"], ["star", "right:9%;top:50%", 28, "yellow", 12, "m-only twinkle"],
+  ["curl", "left:36%;bottom:4%", 20, "blue", 0, "m-only"], ["heart", "right:30%;bottom:22%", 18, "red", 8, "m-only"],
+  ["star", "left:8%;top:6%", 20, "pink", -8, "m-only"],
+]);
+
+// ---------- phone menu ----------
+const mMenu = $(".m-menu"), mBurger = $(".m-burger");
+if (mMenu) {
+  $$(".tabs .tab").forEach((t) => {
+    const a = document.createElement("a");
+    a.href = t.getAttribute("href");
+    a.textContent = t.textContent;
+    a.style.setProperty("--tab", t.style.getPropertyValue("--tab"));
+    a.addEventListener("click", () => toggleMenu(false));
+    mMenu.appendChild(a);
+  });
+  const toggleMenu = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    mBurger.setAttribute("aria-expanded", open);
+  };
+  window.toggleMenu = toggleMenu;
+  mBurger.addEventListener("click", () => toggleMenu(!document.body.classList.contains("menu-open")));
+  document.addEventListener("click", (e) => { if (!e.target.closest(".m-head")) toggleMenu(false); });
+}
+
 // ---------- cover <-> folder + tab routing ----------
 const cover = $("#cover");
 const portfolio = $("#portfolio");
@@ -459,6 +487,7 @@ function show(id) {
   portfolio.hidden = false;
   pages.forEach((p) => (p.hidden = p.id !== id));
   tabs.forEach((t) => t.classList.toggle("active", t.getAttribute("href") === "#" + id));
+  $$(".m-menu a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
   const act = tabs.find((t) => t.classList.contains("active"));
   act && act.scrollIntoView({ inline: "center", block: "nearest" });
   layoutVisible();
