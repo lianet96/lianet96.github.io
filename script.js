@@ -47,6 +47,28 @@ $$("[data-gallery]").forEach((g) => {
   list.forEach((item, i) => g.appendChild(pinCard(item, list, i)));
 });
 
+// lay gallery cards out in columns, left-to-right, so the first pieces
+// listed appear across the top row (CSS columns would read top-to-bottom)
+function layoutGallery(g) {
+  const cards = g._cards || (g._cards = [...g.querySelectorAll(".pin-card")]);
+  const min = g.classList.contains("gallery--wide") ? 380 : 250;
+  const n = Math.max(1, Math.floor((g.clientWidth + 24) / (min + 24)));
+  const cols = Array.from({ length: n }, () => {
+    const d = document.createElement("div");
+    d.className = "gcol";
+    return d;
+  });
+  let i = 0;
+  cards.forEach((c) => { if (!c.hidden) cols[i++ % n].appendChild(c); });
+  cards.forEach((c) => { if (c.hidden) cols[0].appendChild(c); });
+  g.replaceChildren(...cols);
+}
+function layoutVisible() {
+  $$(".page:not([hidden]) .gallery").forEach(layoutGallery);
+}
+let _rt;
+window.addEventListener("resize", () => { clearTimeout(_rt); _rt = setTimeout(layoutVisible, 150); });
+
 // filter chips (illustrations)
 $$("[data-filter-for]").forEach((bar) => {
   const gallery = $(`[data-gallery="${bar.dataset.filterFor}"]`);
@@ -55,7 +77,8 @@ $$("[data-filter-for]").forEach((bar) => {
     if (!b) return;
     $$(".chip", bar).forEach((c) => c.classList.toggle("active", c === b));
     const g = b.dataset.group;
-    $$(".pin-card", gallery).forEach((card) => (card.hidden = g !== "all" && card.dataset.group !== g));
+    (gallery._cards || $$(".pin-card", gallery)).forEach((card) => (card.hidden = g !== "all" && card.dataset.group !== g));
+    layoutGallery(gallery);
   });
 });
 
@@ -137,11 +160,21 @@ function videoEmbed(v, title) {
   f.loading = "lazy";
   return f;
 }
+const reelEl = $("[data-reel]");
+if (reelEl && CONTENT.reel) {
+  const r = CONTENT.reel;
+  reelEl.innerHTML = `<p class="reel-title">${r.title}</p>`;
+  const box = document.createElement("div");
+  box.className = "filmstrip reel-frame";
+  box.appendChild(videoEmbed(r.youtube, r.title));
+  reelEl.appendChild(box);
+  if (r.text) reelEl.insertAdjacentHTML("beforeend", `<p class="film-text">${r.text}</p>`);
+}
 const filmsEl = $("[data-films]");
 CONTENT.films.forEach((film) => {
   const card = document.createElement("article");
   card.className = "film";
-  card.innerHTML = `<p class="tape-label">${film.title}${film.year ? `<br>(${film.year})` : ""}</p>`;
+  card.innerHTML = `<p class="film-title">${film.title}${film.year ? ` <span>${film.year}</span>` : ""}</p>`;
   const strip = document.createElement("div");
   strip.className = "filmstrip";
   strip.appendChild(videoEmbed(film.youtube, film.title) || img(film.poster, film.title));
@@ -222,7 +255,8 @@ function show(id) {
   portfolio.hidden = false;
   pages.forEach((p) => (p.hidden = p.id !== id));
   tabs.forEach((t) => t.classList.toggle("active", t.getAttribute("href") === "#" + id));
-  window.scrollTo(0, 0);
+  layoutVisible();
+  requestAnimationFrame(() => window.scrollTo(0, 0));
 }
 function route() {
   const id = location.hash.slice(1);
@@ -234,5 +268,7 @@ $("#openFolder").onclick = () => {
 };
 window.addEventListener("hashchange", route);
 route();
+// browsers jump to #section on first load, which hides the tabs — undo that
+window.addEventListener("load", () => setTimeout(() => window.scrollTo(0, 0), 0));
 
 $("#year").textContent = new Date().getFullYear();

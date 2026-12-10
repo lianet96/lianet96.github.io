@@ -110,13 +110,15 @@ const CONTENT = {
 
   /* ---------- FILMS ----------
      youtube: the ID after "v=" in a YouTube link (or a full YouTube / Vimeo link) */
+  reel: { title: "Animation Reel 2024", youtube: "BMqsjLgR6Yc",
+          text: "Highlights of my animation work." },
+
   films: [
     { title: "Acceptance", year: 2025, youtube: "r12gYlTEO1Y",
       text: "Short film. A surreal look at self-image and emotional honesty." },
     { title: "Pena Íntima", year: 2024, youtube: "adlFV3cI6DU",
       text: "Installation film. Screened at the Chroma Art Film Festival." },
-    { title: "Behind the Scenes", year: "", youtube: "BMqsjLgR6Yc",
-      text: "Process, experiments and tiny obsessions behind bigger projects." },
+
   ],
   filmStills: [
     { file: "film-acceptance-1", title: "Acceptance — still" },
