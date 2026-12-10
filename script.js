@@ -35,6 +35,20 @@ function pinCard(item, list, idx) {
   const cap = document.createElement("figcaption");
   cap.textContent = item.title + (item.year ? ` (${item.year})` : "");
   fig.appendChild(cap);
+  if (item.ar) {
+    fig.classList.add("ar-card");
+    fig.insertAdjacentHTML("beforeend", `
+      <span class="ar-badge">✦ AR</span>
+      <div class="ar-note" role="note">
+        <b>This pin comes to life!</b>
+        <ol>
+          <li>Download the free <a href="https://artivive.com/" target="_blank" rel="noopener">Artivive</a> app (iOS or Android).</li>
+          <li>Open it and point your camera at the pin (or at this picture).</li>
+          <li>Hold steady and watch the heart animate.</li>
+        </ol>
+      </div>`);
+    $(".ar-note a", fig).addEventListener("click", (e) => e.stopPropagation());
+  }
   fig.tabIndex = 0;
   const open = () => openLightbox(list, idx);
   fig.addEventListener("click", open);
@@ -54,6 +68,7 @@ $$("[data-gallery]").forEach((g) => {
 const PAL = { pink: "#f08bd0", lilac: "#c69af0", blue: "#7cc3ef", yellow: "#f3d36b", green: "#9ccc6a", rose: "#ff9db8", red: "#e0566f" };
 // icon(shape, css position, size, color, rotation, extra classes)
 function icon(shape, pos, size, color, rot = 0, cls = "") {
+  size = Math.round(size * (0.6 + Math.random() * 0.85)); // vary sizes: some tiny, some big
   const i = document.createElement("span");
   i.className = `ic ${shape} ${cls}`;
   i.setAttribute("aria-hidden", "true");
@@ -250,6 +265,53 @@ const loopsEl = $("[data-animations]");
   loopsEl.appendChild(f);
 });
 
+// ---------- Pena Íntima: process story ----------
+const penaEl = $("[data-pena]");
+if (penaEl && CONTENT.pena) {
+  const P = CONTENT.pena;
+  const list = (arr, t) => arr.map((f) => ({ file: f, title: t }));
+  const photo = (f, t, arr, i, cls = "") => {
+    const fig = document.createElement("figure");
+    fig.className = "taped " + cls;
+    fig.style.setProperty("--tilt", tilt());
+    fig.appendChild(img(f, t));
+    fig.addEventListener("click", () => openLightbox(arr, i));
+    return fig;
+  };
+  penaEl.innerHTML = `
+    <div class="pena-head"><p class="tape-label big">${P.title}<br><small>Process</small></p><p class="pena-sub">${P.subtitle}</p></div>
+    <div class="pena-row pena-concept"><div class="pena-hero"></div>
+      <div class="note-card"><h3 class="label blue">Concept</h3><p>${P.concept}</p></div></div>
+
+    <p class="step-label">Birth of idea</p>
+    <div class="pena-row pena-birth"><div class="pena-pics"></div>
+      <div class="note-card lined"><h3 class="nb-title">${P.birth.title}</h3><p class="nb-sub">${P.birth.subtitle}</p><p>${P.birth.text}</p></div></div>
+
+    <p class="step-label">Development</p>
+    <div class="pena-dev">
+      <div class="sticky s-a">${P.development.notes[0]}</div>
+      <div class="pena-strip"></div>
+      <div class="sticky s-b">${P.development.notes[1]}</div>
+      <div class="sticky s-c">${P.development.notes[2]}</div>
+    </div>
+
+    <p class="step-label">Building it</p>
+    <div class="pena-row pena-build"><div class="pena-pics three"></div><div class="sticky s-d">${P.build.text}</div></div>
+
+    <p class="step-label">Final installation</p>
+    <div class="pena-final"></div>`;
+  const heroList = list([P.hero], P.title);
+  $(".pena-hero", penaEl).appendChild(photo(P.hero, P.title, heroList, 0, "big"));
+  const bl = list(P.birth.images, "“My body is wrong” — process");
+  P.birth.images.forEach((f, i) => $(".pena-birth .pena-pics", penaEl).appendChild(photo(f, bl[i].title, bl, i)));
+  const dl = list(P.development.images, "Pena Íntima — sketches");
+  P.development.images.forEach((f, i) => $(".pena-strip", penaEl).appendChild(photo(f, dl[i].title, dl, i)));
+  const ul = list(P.build.images, "Pena Íntima — building the installation");
+  P.build.images.forEach((f, i) => $(".pena-build .pena-pics", penaEl).appendChild(photo(f, ul[i].title, ul, i)));
+  const fl = list(P.final, "Pena Íntima — final installation");
+  P.final.forEach((f, i) => $(".pena-final", penaEl).appendChild(photo(f, fl[i].title, fl, i)));
+}
+
 // ---------- installations ----------
 const instEl = $("[data-installations]");
 CONTENT.installations.forEach((p) => {
@@ -324,10 +386,10 @@ const EDGE = {
   storyboards:  [["heart", "right:-14px;top:12%", 26, "red", 12], ["star", "left:-16px;top:46%", 30, "blue", -10, "twinkle"], ["star", "right:-14px;top:80%", 24, "yellow", 6]],
   backgrounds:  [["curl", "right:-44px;top:20%", 24, "green", -70], ["star", "left:-16px;top:52%", 28, "pink", 10, "twinkle"], ["heart", "right:-14px;top:84%", 24, "lilac", -8]],
   illustrations:[["star", "left:-16px;top:10%", 30, "lilac", -6, "twinkle"], ["heart", "right:-14px;top:30%", 26, "pink", 10], ["curl", "left:-42px;top:58%", 22, "blue", 70], ["star", "right:-16px;top:84%", 28, "yellow", 12]],
-  comics:       [["heart", "left:-14px;top:22%", 28, "red", -10], ["star", "right:-16px;top:58%", 30, "lilac", 8, "twinkle"]],
+  comics:       [["heart", "left:-14px;top:22%", 28, "red", -10], ["star", "right:-16px;top:58%", 30, "lilac", 8, "twinkle"], ["curl", "left:-44px;top:80%", 22, "blue", 70]],
   films:        [["star", "left:-16px;top:14%", 30, "yellow", 10, "twinkle"], ["curl", "right:-44px;top:42%", 22, "pink", -70], ["heart", "left:-14px;top:78%", 26, "lilac", 8]],
   fineart:      [["heart", "left:-14px;top:12%", 28, "rose", 8], ["star", "left:-16px;top:40%", 28, "blue", -10, "twinkle"], ["curl", "right:-42px;top:70%", 22, "green", -70]],
-  resume:       [["star", "left:-16px;top:20%", 30, "pink", -8, "twinkle"], ["heart", "right:-14px;top:60%", 26, "blue", 10]],
+  resume:       [["star", "left:-16px;top:20%", 30, "pink", -8, "twinkle"], ["heart", "right:-14px;top:60%", 26, "blue", 10], ["star", "left:-12px;top:78%", 20, "green", 14]],
 };
 Object.entries(EDGE).forEach(([id, list]) => {
   const p = document.getElementById(id);
@@ -346,6 +408,8 @@ $$(".gallery").forEach(cornerIcons);
 const reel = $(".reel");
 reel && addIcons(reel, [["star", "left:-26px;top:30px", 34, "yellow", -10, "twinkle"], ["curl", "right:-60px;bottom:40px", 24, "pink", -20], ["heart", "right:-18px;top:-14px", 26, "red", 14]]);
 // installation concept notes: a heart pinned to the corner
+// Pena Íntima: a few icons around the process steps
+$$(".pena .step-label").forEach((l, i) => addIcons(l, [[["star", "heart", "curl", "star"][i % 4], i % 2 ? "right:-40px;top:-6px" : "left:-46px;top:-4px", 24, ["yellow", "pink", "blue", "lilac"][i % 4], i % 2 ? 10 : -12, "twinkle"]]));
 $$(".installation .inst-side .card").forEach((c, i) => addIcons(c, [["star", "right:-12px;top:-12px", 26, i ? "yellow" : "lilac", 10, "twinkle"]]));
 // fill the space under each concept note so the right column doesn't end abruptly
 function fillInstallations() { $$(".installation").forEach((inst) => {

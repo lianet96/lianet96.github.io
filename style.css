@@ -657,3 +657,58 @@ body {
 
 .page .torn .curl { --s: 26px; }
 .inst-side .gap-fill { margin-top: 1rem; }
+
+/* =====================  v8 — Pena Íntima process, AR note  ===================== */
+.pena { margin-bottom: 3.5rem; }
+.pena-head { text-align: center; margin-bottom: 1.4rem; }
+.pena-sub { margin: .2rem 0 0; font-weight: 700; color: #6b5b7d; font-size: .98rem; }
+.pena-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; margin-bottom: 1rem; }
+.pena-hero .taped.big { max-width: 420px; margin: 0 auto; }
+.note-card { position: relative; background: #fffdf6; border-radius: var(--r-lg); padding: 1.4rem 1.6rem; box-shadow: var(--shadow); }
+.note-card p { margin: .5rem 0 0; }
+.note-card.lined { background: repeating-linear-gradient(#fffdf6 0 29px, #eae3f5 29px 30px); }
+.nb-title { font-family: var(--bubbly); font-weight: 600; font-size: 1.6rem; margin: 0; color: var(--ink); }
+.nb-sub { font-weight: 700; color: #b0559a; margin: .1rem 0 .4rem !important; }
+.step-label { display: table; margin: 2.6rem auto 1.3rem; position: relative; padding: .35rem 1.4rem; background: #f1dfb2; border-radius: var(--r-sm);
+  font-family: var(--bubbly); font-weight: 600; font-size: 1.3rem; transform: rotate(-1.5deg); box-shadow: 0 4px 10px rgba(0,0,0,.08); }
+.pena-pics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; align-items: start; }
+.pena-pics .taped:first-child { grid-column: 1 / -1; }
+.pena-pics.three { grid-template-columns: repeat(3, 1fr); }
+.pena-pics.three .taped:first-child { grid-column: auto; }
+.pena-pics img { aspect-ratio: auto; }
+.pena-dev { display: grid; grid-template-columns: 200px 1fr 200px; grid-template-rows: auto auto; gap: 1.4rem; align-items: center; }
+.pena-strip { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; }
+.pena-strip .taped img { aspect-ratio: 3/4; object-fit: cover; }
+.sticky { background: linear-gradient(160deg, #ffe58f, #f9d56a); padding: 1.1rem 1.2rem; border-radius: 6px 6px 18px 6px; font-weight: 700; font-size: .98rem;
+  line-height: 1.45; text-align: center; box-shadow: 4px 8px 14px rgba(0,0,0,.14); position: relative; }
+.s-a { grid-column: 3; grid-row: 1; transform: rotate(2deg); }
+.s-b { grid-column: 1; grid-row: 1 / span 2; transform: rotate(-2deg); }
+.s-c { grid-column: 3; grid-row: 2; transform: rotate(-1.5deg); }
+.pena-build { grid-template-columns: 2fr 1fr; }
+.s-d { transform: rotate(1.5deg); }
+.pena-final { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; align-items: start; }
+.pena-final .taped img { aspect-ratio: 3/4; object-fit: cover; }
+
+/* AR pin: hover (or tap/focus) to reveal instructions */
+.ar-card { overflow: visible; }
+.ar-badge { position: absolute; top: 18px; left: 18px; background: #c69af0; color: #fff; font-family: var(--bubbly); font-weight: 600; font-size: .85rem;
+  padding: .2rem .65rem; border-radius: 999px; box-shadow: 0 3px 8px rgba(0,0,0,.15); }
+.ar-note { position: absolute; inset: 10px 10px 44px; background: rgba(255,253,246,.97); border-radius: var(--r-sm); padding: 1rem 1.1rem;
+  opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s; pointer-events: none; font-size: .95rem; line-height: 1.45; overflow: auto; }
+.ar-note b { font-family: var(--bubbly); font-weight: 600; font-size: 1.15rem; color: var(--red); }
+.ar-note ol { margin: .5rem 0 0; padding-left: 1.2rem; }
+.ar-note li { margin-bottom: .35rem; }
+.ar-note a { color: #8a4fd8; font-weight: 800; }
+.ar-card:hover .ar-note, .ar-card:focus-within .ar-note, .ar-card:focus .ar-note { opacity: 1; transform: none; pointer-events: auto; }
+.ar-card figcaption::after { content: "  ·  hover for AR"; color: #b0559a; font-weight: 700; }
+
+@media (max-width: 860px) {
+  .pena-row, .pena-build { grid-template-columns: 1fr; }
+  .pena-dev { grid-template-columns: 1fr 1fr; }
+  .pena-strip { grid-column: 1 / -1; grid-row: auto; grid-template-columns: repeat(2, 1fr); }
+  .s-a, .s-b, .s-c { grid-column: auto; grid-row: auto; }
+  .pena-final { grid-template-columns: repeat(2, 1fr); }
+}
+
+.pena-birth .pena-pics { grid-template-columns: 0.8fr 1.6fr; }
+.pena-birth .pena-pics .taped:first-child { grid-column: 1; grid-row: 1 / span 2; }

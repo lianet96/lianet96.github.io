@@ -25,6 +25,7 @@ const CONTENT = {
     { file: "cd-john-white",        title: "John White — turnaround, expressions & props (All Shook Up!)" },
     { file: "cd-laydis-turnaround", title: "Laydis — color turnaround (original pilot)" },
     { file: "cd-laydis-sketch",     title: "Laydis — rough turnaround" },
+    { file: "cd-katie",             title: "Katie — character sheet, expressions & palette" },
     { file: "fan-angel-devil",      title: "Angel & Devil — designs (Best Brush)" },
     { file: "asu-cast-sketches-1",  title: "All Shook Up! — cast exploration" },
     { file: "asu-cast-sketches-2",  title: "Rose, the Pink Ladies & friends — exploration" },
@@ -76,6 +77,8 @@ const CONTENT = {
     { file: "orig-popart-panels", title: "Pop Panels",              group: "originals" },
     { file: "orig-couple",        title: "Couple",                  group: "originals" },
     { file: "design-collage-1970",title: "1970 Collage",            group: "originals" },
+    { file: "orig-libertad",      title: "¡Libertad! — poster",     group: "originals" },
+    { file: "orig-spotlight",     title: "Spotlight",               group: "originals" },
 
     { file: "mer-trio",           title: "Merboys",                 group: "merboys" },
     { file: "mer-crying",         title: "Merboys — Tears",         group: "merboys" },
@@ -124,6 +127,7 @@ const CONTENT = {
     { file: "film-acceptance-1", title: "Acceptance — still" },
     { file: "film-acceptance-2", title: "Acceptance — still" },
     { file: "film-anxiety",      title: "Anxiety — still" },
+    { file: "3d-crystals",       title: "Crystal Lake — 3D animation still" },
   ],
 
   /* hand-drawn animation loops (mp4 in images/anim/) */
@@ -134,13 +138,34 @@ const CONTENT = {
   ],
 
   /* ---------- FINE ART: INSTALLATIONS ---------- */
-  installations: [
-    {
-      title: "Pena Íntima",
-      subtitle: "Projection on tulle · 2024",
-      text: "Pena Íntima explores the quiet emotional landscape of womanhood through the symbolism of menstruation. Blending organic forms with ornamental imagery, the work reflects on the tension between the natural body and the cultural expectations imposed upon it. Blood — often hidden or treated with shame — becomes a visual language for vulnerability, resilience, and cyclical transformation.",
-      images: ["inst-pena-02", "inst-pena-03"],
+  /* Pena Íntima — told as a process, like the Readymag page */
+  pena: {
+    title: "Pena Íntima",
+    subtitle: "Projection-mapping installation on tulle · 2024 · Chroma Art Film Festival",
+    hero: "pena-projection-test",
+    concept: "Pena Íntima explores the quiet emotional landscape of womanhood through the symbolism of menstruation. Blending organic forms with ornamental imagery, the work reflects on the tension between the natural body and the cultural expectations imposed upon it. Blood — often hidden or treated with shame — becomes a visual language for vulnerability, resilience, and cyclical transformation. By bringing these private experiences into view, the piece invites reflection on the ways femininity is shaped, controlled, and ultimately reclaimed.",
+    birth: {
+      title: "“My body is wrong”",
+      subtitle: "Installation piece — where the idea started",
+      text: "A projection-mapping installation exploring struggles with body self-esteem. Images and video are projected onto a three-dimensional surface, creating an immersive environment. At its center is a distorted human figure representing fractured self-image, surrounded by collaged magazine and advertising imagery that points to the external pressures and unrealistic beauty standards shaping body insecurity.",
+      images: ["mbw-photo", "mbw-storyboard", "mbw-sketches"],
     },
+    development: {
+      notes: [
+        "First sketches developing the idea of “Pena Íntima”.",
+        "A study of the relationship between the body and the cycle, explored through ink drawings and quick sketches.",
+        "This idea came out of my complicated relationship with menstruation — I wanted to create a more positive one.",
+      ],
+      images: ["pena-sketch-yellow", "pena-sketch-pink", "pena-sketch-back", "pena-sketch-scribble", "pena-ink-1", "pena-ink-2", "pena-charcoal-1", "pena-charcoal-2"],
+    },
+    build: {
+      text: "Planning the space: five layers of tulle hung on fishing wire (20–40 yards), a dress, yarn “blood”, then projection tests.",
+      images: ["pena-plan-tulle", "pena-material", "pena-dress"],
+    },
+    final: ["pena-final-1", "pena-blue-install", "pena-final-light", "pena-final-detail", "inst-pena-02", "pena-artist"],
+  },
+
+  installations: [
     {
       title: "BFA Installation",
       subtitle: "Hair curtain + projection",
@@ -149,16 +174,16 @@ const CONTENT = {
     },
   ],
 
+
   /* ---------- FINE ART: PAINTING & PRINT ---------- */
   paintings: [
-    { file: "trad-7490",           title: "Winter Night — acrylic" },
-    { file: "trad-caged-fairy",    title: "Caged Fairy — acrylic" },
-    { file: "trad-tree-swirl",     title: "Night Blossom — acrylic" },
-    { file: "trad-7493",           title: "Paris — acrylic" },
-    { file: "trad-sunset-palms",   title: "Sunset Palms — acrylic" },
-    { file: "trad-poinsettia",     title: "Poinsettia — acrylic" },
+    { file: "wc-rose-fairy",       title: "Rose Fairy — watercolor & ink" },
+    { file: "paint-curtain",       title: "Behind the Curtain — acrylic on canvas & fabric" },
+    { file: "wc-hat-portrait",     title: "Pink Hat — watercolor" },
+    { file: "wc-turtle",           title: "Sea Turtle — watercolor & oil pastel" },
+    { file: "paint-space-dog",     title: "Cosmic Shiba — acrylic" },
     { file: "trad-leo-painting",   title: "Leo — acrylic (fan art)" },
-    { file: "trad-print-halftone", title: "Halftone print" },
-    { file: "design-heart-pin",    title: "Heart — enamel pin design" },
+    { file: "trad-print-halftone", title: "Halftone — print" },
+    { file: "design-heart-pin",    title: "Heart — AR enamel pin", ar: true },
   ],
 };
