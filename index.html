@@ -2,200 +2,201 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lianet Rodriguez | Portfolio</title>
-
-  <meta name="description" content="Lianet Rodriguez — Filmmaker, Illustrator, and Creative Producer. Film, illustration, and installations exploring memory, intimacy, and identity." />
-  <meta property="og:title" content="Lianet Rodriguez — Filmmaker & Illustrator" />
-  <meta property="og:description" content="Film, illustration, and installations that blend tenderness with sharp emotional clarity." />
-  <meta property="og:image" content="IMG_2181.jpg" />
-  <meta property="og:type" content="website" />
-
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lianet Rodriguez — Illustrator &amp; Filmmaker</title>
+  <meta property="og:title" content="Lianet Rodriguez — Illustrator &amp; Filmmaker" />
+  <meta property="og:image" content="images/work/asu-cover.webp" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Portfolio of Lianet Rodriguez, a Cuban-American illustrator and filmmaker based in South Florida." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Gaegu:wght@400;700&family=Playfair+Display:ital@0;1&family=Rubik+Bubbles&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-
-  <!-- Favicon (4-point gold star SVG) -->
-  <link rel="icon" href="star4.svg" type="image/svg+xml" />
 </head>
-
 <body>
 
-  <!-- Header -->
-  <header class="site-header" role="banner">
-    <div class="container header-inner">
-      <h1 class="site-title">
-        <a href="index.html" class="logo" aria-label="Go to homepage">Lianet Rodriguez</a>
-      </h1>
+  <!-- ===== COVER (the closed folder) ===== -->
+  <section id="cover" class="cover">
+    <div class="folder folder--cover">
+      <span class="tab tab--cover">Portfolio</span>
+      <div class="folder__body stripes-cream">
+        <div class="tape-title">
+          <h1>Lianet R.</h1>
+        </div>
 
-      <nav class="primary-nav" aria-label="Primary">
-        <a href="index.html" class="active">Home</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="about.html">About</a>
-        <a href="mailto:lianetik96@gmail.com">Contact</a>
-      </nav>
+        <button class="sticky-note" id="openFolder" aria-label="Open portfolio">
+          <span class="highlight">OPEN</span>
+          <span class="highlight">FOLDER!</span>
+        </button>
 
-      <!-- ✦ Gold divider under nav -->
-      <div class="nav-star-divider" aria-hidden="true">
-        <span class="line"></span>
-        <span class="star">✦</span>
-        <span class="line"></span>
+        <!-- character stickers: drop your own PNGs in images/ with these names -->
+        <img class="sticker-img s1" src="images/work/me-sm.webp" alt="" onerror="this.remove()" />
+        <img class="sticker-img s2" src="images/work/fan-mitsuri-sticker-sm.webp" alt="" onerror="this.remove()" />
+        <img class="sticker-img s3" src="images/work/asu-stickers-sm.webp" alt="" onerror="this.remove()" />
+
+        <span class="deco star" style="--c:#c7e37a; top:14%; left:30%"></span>
+        <span class="deco star" style="--c:#f3d36b; top:52%; left:26%"></span>
+        <span class="deco star" style="--c:#d9a6f2; top:30%; right:10%"></span>
+        <span class="deco star" style="--c:#7cc3ef; top:78%; right:30%"></span>
+        <span class="deco heart" style="--c:#7cc3ef; top:6%; left:10%"></span>
+        <span class="deco heart" style="--c:#c69af0; top:32%; left:3%"></span>
+        <span class="deco heart" style="--c:#f2a6dc; top:72%; left:20%"></span>
+        <span class="deco heart" style="--c:#d0343f; top:44%; right:28%"></span>
+        <span class="deco squiggle" style="--c:#5ecbe0; top:14%; left:9%"></span>
+        <span class="deco squiggle" style="--c:#5ecbe0; bottom:10%; right:5%; transform:rotate(160deg)"></span>
       </div>
-
-      <!-- Tagline -->
-      <p class="tagline"><em>Soft, feminine, and timeless work inspired by memory, dreams, and beauty.</em></p>
     </div>
-  </header>
-
-  <!-- Slider -->
-  <div class="wrapper image-slider" aria-label="Featured visuals" role="region">
-    <!-- Radios -->
-    <input checked type="radio" name="slider" id="slide1" />
-    <input type="radio" name="slider" id="slide2" />
-    <input type="radio" name="slider" id="slide3" />
-    <input type="radio" name="slider" id="slide4" />
-    <input type="radio" name="slider" id="slide5" />
-
-    <!-- Slider viewport -->
-    <div class="slider-wrapper">
-      <div class="inner">
-        <!-- Slide 1 -->
-        <article>
-          <div class="info top-left">
-            <h3>Couple</h3>
-          </div>
-          <img src="couple.png" alt="Neon diner concept art" />
-        </article>
-
-        <!-- Slide 2 -->
-        <article>
-          <div class="info bottom-right">
-            <h3>Sketches — Concept</h3>
-          </div>
-          <img src="sketches.png" alt="Sketches concept sheet" />
-        </article>
-
-        <!-- Slide 3 -->
-        <article>
-          <div class="info bottom-left">
-            <h3>Acceptance — Film Still</h3>
-          </div>
-          <img src="Acceptance_01.png" alt="Acceptance still 01" />
-        </article>
-
-        <!-- Slide 4 -->
-        <article>
-          <div class="info top-right">
-            <h3>Character Design</h3>
-          </div>
-          <img src="characters (2).png" alt="Character sheet illustration" />
-        </article>
-
-        <!-- Slide 5 -->
-        <article>
-          <div class="info bottom-left">
-            <h3>Mermen — Concept Art</h3>
-          </div>
-          <img src="mermen (2).png" alt="Mermen concept art" />
-        </article>
-      </div>
-      <!-- .inner -->
-    </div>
-    <!-- .slider-wrapper -->
-
-    <!-- Prev / Next arrows -->
-    <div class="slider-prev-next-control">
-      <label for="slide1"></label>
-      <label for="slide2"></label>
-      <label for="slide3"></label>
-      <label for="slide4"></label>
-      <label for="slide5"></label>
-    </div>
-    <!-- .slider-prev-next-control -->
-
-    <!-- Dots -->
-    <div class="slider-dot-control">
-      <label for="slide1"></label>
-      <label for="slide2"></label>
-      <label for="slide3"></label>
-      <label for="slide4"></label>
-      <label for="slide5"></label>
-    </div>
-    <!-- .slider-dot-control -->
-  </div>
-
-  <!-- Artist Mission -->
-  <section class="hero hero--bg">
-    <div class="hero-inner">
-      <h2>Artist Mission</h2>
-      <p>I make tender, coquette worlds with bite—cinema, illustration, and installations about identity, memory, and the strange poetry of everyday life.</p>
-    </div>
+    <div class="paperclip" aria-hidden="true"></div>
   </section>
 
-  <!-- Featured -->
-  <main class="home-feature container" role="main">
-    <h2 class="section-title">Featured</h2>
+  <!-- ===== THE OPEN FOLDER ===== -->
+  <main id="portfolio" class="portfolio" hidden>
+    <div class="paperclip paperclip--main" aria-hidden="true"></div>
 
-    <div class="nav-star-divider" aria-hidden="true">
-      <span class="line"></span>
-      <span class="star">✦</span>
-      <span class="line"></span>
-    </div>
+    <nav class="tabs" aria-label="Portfolio sections">
+      <a href="#about" class="tab" style="--tab:#fdebd8; --ink:#c8323f">About me</a>
+      <a href="#illustrations" class="tab" style="--tab:#d9a6f2; --ink:#fff">Illustrations</a>
+      <a href="#comics" class="tab" style="--tab:#f6a5cf; --ink:#fff">Comics</a>
+      <a href="#films" class="tab" style="--tab:#83d6ec; --ink:#fff">Films</a>
+      <a href="#installations" class="tab" style="--tab:#bfe48a; --ink:#fff">Installations</a>
+      <a href="#paintings" class="tab" style="--tab:#ffd65c; --ink:#fff">Paintings</a>
+      <a href="#resume" class="tab" style="--tab:#fdebd8; --ink:#c8323f">Resume</a>
+    </nav>
 
-    <div class="video-grid">
-      <article class="video-card">
-        <div class="embed">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/r12gYlTEO1Y?rel=0&modestbranding=1&controls=1&color=white"
-            title="Acceptance (2025)"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen loading="lazy">
-          </iframe>
-        </div>
-        <div class="video-meta">
-          <h4>Acceptance (2025)</h4>
-          <p>A short film exploring self-image and emotional honesty through surreal storytelling.</p>
-        </div>
-      </article>
+    <!-- ABOUT -->
+    <section id="about" class="page folder__body stripes-cream">
+      <div class="about-grid">
+        <figure class="polaroid">
+          <img src="images/work/me.webp" alt="Photo of Lianet Rodriguez" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'add your photo'}))" />
+          <figcaption>Illustrator<br />&amp;<br />Film maker</figcaption>
+          <span class="deco star" style="--c:#f08bd0; top:6%; right:14%"></span>
+          <span class="deco star" style="--c:#a98af2; top:28%; right:4%"></span>
+          <span class="deco star" style="--c:#7fb85a; bottom:14%; left:6%"></span>
+          <span class="deco star" style="--c:#7cc3ef; bottom:10%; right:8%"></span>
+        </figure>
 
-      <article class="video-card">
-        <div class="embed">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/adlFV3cI6DU?si=HiDHqYFYfBoAFpWX&rel=0&modestbranding=1&controls=1&color=white"
-            title="Pena Íntima (2024)"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen loading="lazy">
-          </iframe>
+        <div class="card notebook bio">
+          <h2 class="name"><span class="w">LIANET</span> <span class="w">R<span class="heart-o">♥</span>DRIGUEZ</span></h2>
+          <p>I'm a Cuban-American illustrator and filmmaker based in South Florida. I make work about intimacy, identity, and the things we inherit emotionally — using illustration, comics, animation, film and installation as storytelling tools. I also draw as <b>Pastel Prizm</b>: pastel-goth characters, comics and fan art.</p>
         </div>
-        <div class="video-meta">
-          <h4>Pena Íntima (2024)</h4>
-          <p>Screened at the Chroma Art Film Festival. A poetic installation merging art and vulnerability.</p>
-        </div>
-      </article>
 
-      <article class="video-card">
-        <div class="embed">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/BMqsjLgR6Yc?si=pCWcWB0Nl8xo7iIa&rel=0&modestbranding=1&controls=1&color=white"
-            title="Behind the Scenes"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen loading="lazy">
-          </iframe>
+        <div class="contact">
+          <h3 class="label pink">Contact</h3>
+          <div class="card notebook">
+            <p class="big">📍 Miami, FL</p>
+            <p>✉️ <a href="mailto:Lianetik96@gmail.com">Lianetik96@gmail.com</a></p>
+          </div>
         </div>
-        <div class="video-meta">
-          <h4>Behind the Scenes</h4>
-          <p>Process, experiments, and tiny obsessions feeding bigger projects.</p>
+
+        <div class="skills">
+          <h3 class="label pink">Skills</h3>
+          <div class="card notebook skill-board">
+            <span class="badge burst pink">Character<br /><b>Design</b></span>
+            <span class="badge ribbon blue">Animation<small>Hand drawn, Puppet, 3D</small></span>
+            <span class="badge burst yellow">Installations</span>
+            <span class="badge arch green"><small>Editing skills</small>VIDEO &amp; PHOTO</span>
+            <span class="badge pill purple">Digital Illustrations</span>
+            <span class="badge tag red">Filmography</span>
+          </div>
         </div>
-      </article>
-    </div>
+      </div>
+
+      <h3 class="label pink center">Software</h3>
+      <div class="card software">
+        <span style="--bg:#8aa4f7">Ps</span>
+        <span style="--bg:#ffd8a0; color:#d9822b">Ai</span>
+        <span style="--bg:#c9a0f3">Pr</span>
+        <span style="--bg:#f6a94a; color:#7a4b1d">Blender</span>
+        <span style="--bg:#b28af7">Ae</span>
+        <span style="--bg:#f6b3c9; color:#7d5378">Procreate</span>
+      </div>
+    </section>
+
+    <!-- ILLUSTRATIONS -->
+    <section id="illustrations" class="page folder__body corkboard">
+      <div class="page-head">
+        <h2 class="torn">Illustrations</h2>
+        <div class="chips" data-filter-for="illustrations">
+          <button class="chip active" data-group="all">All</button>
+          <button class="chip" data-group="originals">Originals</button>
+          <button class="chip" data-group="merboys">Merboys</button>
+          <button class="chip" data-group="fanart">Fan art</button>
+          <button class="chip" data-group="backgrounds">Backgrounds &amp; 3D</button>
+        </div>
+      </div>
+      <div class="gallery" data-gallery="illustrations"></div>
+    </section>
+
+    <!-- COMICS -->
+    <section id="comics" class="page folder__body stripes-pink">
+      <div class="page-head">
+        <h2 class="torn">Comics</h2>
+      </div>
+      <div data-comics></div>
+    </section>
+
+    <!-- FILMS -->
+    <section id="films" class="page folder__body stripes-blue">
+      <div class="page-head">
+        <h2 class="vhs">Films</h2>
+      </div>
+      <div class="films" data-films></div>
+      <h3 class="label pink center">Animation</h3>
+      <div class="loops" data-animations></div>
+      <h3 class="label pink center">Stills</h3>
+      <div class="gallery gallery--wide" data-gallery="filmStills"></div>
+    </section>
+
+    <!-- INSTALLATIONS -->
+    <section id="installations" class="page folder__body stripes-green">
+      <div class="page-head">
+        <h2 class="torn">Installations</h2>
+      </div>
+      <div data-installations></div>
+    </section>
+
+    <!-- PAINTINGS -->
+    <section id="paintings" class="page folder__body stripes-yellow">
+      <div class="page-head">
+        <h2 class="torn">Paintings &amp; Print</h2>
+      </div>
+      <div class="gallery" data-gallery="paintings"></div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume" class="page folder__body stripes-cream">
+      <div class="page-head">
+        <h2 class="torn">Resume</h2>
+      </div>
+      <div class="card notebook resume">
+        <p>Want the full rundown? Download my resume or reach out — I'm open to illustration, film, and teaching work.</p>
+        <a class="button" href="resume.pdf" target="_blank" rel="noopener">⬇ Download resume (PDF)</a>
+        <a class="button alt" href="mailto:Lianetik96@gmail.com">✉ Email me</a>
+      </div>
+    </section>
+
+    <!-- SOCIALS -->
+    <footer class="socials">
+      <h3>socials</h3>
+      <div class="icons">
+          <a href="https://www.instagram.com/pastelprizm/" target="_blank" rel="noopener" aria-label="Instagram" style="--c:#c69af0">IG</a>
+        <a href="https://www.youtube.com/@PastelPrizm" target="_blank" rel="noopener" aria-label="YouTube" style="--c:#d0343f">▶</a>
+        <a href="mailto:Lianetik96@gmail.com" aria-label="Email" style="--c:#f08bd0">✉</a>
+      </div>
+      <p class="small">© <span id="year"></span> Lianet Rodriguez · Pastel Prizm</p>
+    </footer>
   </main>
 
-  <footer class="site-footer" role="contentinfo">
-    <p>&copy; <span id="year">2025</span> Lianet Rodriguez</p>
-  </footer>
+  <!-- lightbox for viewing art big -->
+  <dialog id="lightbox">
+    <button class="close" aria-label="Close">✕</button>
+    <button class="prev" aria-label="Previous">‹</button>
+    <button class="next" aria-label="Next">›</button>
+    <img alt="" />
+    <p class="caption"></p>
+  </dialog>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="content.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
-

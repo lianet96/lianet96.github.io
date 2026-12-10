@@ -1,0 +1,209 @@
+// ---------- helpers ----------
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const tilt = () => (Math.random() * 5 - 2.5).toFixed(1) + "deg";
+const W = (name, small) => /\.(jpe?g|png|gif|webp)$/i.test(name)
+  ? `images/work/${name}`
+  : `images/work/${name}${small ? "-sm" : ""}.webp`;
+
+function placeholder(label) {
+  const d = document.createElement("div");
+  d.className = "ph";
+  d.textContent = label;
+  return d;
+}
+// loads the small version, falls back to the big one, then to a placeholder
+function img(name, alt, small = true) {
+  const i = new Image();
+  i.alt = alt || "";
+  i.loading = "lazy";
+  i.decoding = "async";
+  i.src = W(name, small);
+  i.onerror = () => {
+    if (small && !/\.\w+$/.test(name)) { small = false; i.src = W(name, false); }
+    else i.replaceWith(placeholder("add images/work/" + name + ".webp"));
+  };
+  return i;
+}
+function pinCard(item, list, idx) {
+  const fig = document.createElement("figure");
+  fig.className = "pin-card";
+  fig.style.setProperty("--tilt", tilt());
+  if (item.group) fig.dataset.group = item.group;
+  fig.appendChild(img(item.file, item.title));
+  const cap = document.createElement("figcaption");
+  cap.textContent = item.title + (item.year ? ` (${item.year})` : "");
+  fig.appendChild(cap);
+  fig.tabIndex = 0;
+  const open = () => openLightbox(list, idx);
+  fig.addEventListener("click", open);
+  fig.addEventListener("keydown", (e) => e.key === "Enter" && open());
+  return fig;
+}
+
+// ---------- galleries ----------
+$$("[data-gallery]").forEach((g) => {
+  const list = CONTENT[g.dataset.gallery] || [];
+  list.forEach((item, i) => g.appendChild(pinCard(item, list, i)));
+});
+
+// filter chips (illustrations)
+$$("[data-filter-for]").forEach((bar) => {
+  const gallery = $(`[data-gallery="${bar.dataset.filterFor}"]`);
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    $$(".chip", bar).forEach((c) => c.classList.toggle("active", c === b));
+    const g = b.dataset.group;
+    $$(".pin-card", gallery).forEach((card) => (card.hidden = g !== "all" && card.dataset.group !== g));
+  });
+});
+
+// ---------- comics ----------
+const comicsEl = $("[data-comics]");
+(CONTENT.comics || []).forEach((c) => {
+  const a = document.createElement("article");
+  a.className = "comic";
+  a.innerHTML = `
+    <div class="comic-top">
+      <figure class="polaroid comic-cover"></figure>
+      <div class="card notebook">
+        <h3 class="comic-title">${c.title}</h3>
+        <p>${c.blurb}</p>
+        <button class="button read">📖 Read the pages</button>
+      </div>
+    </div>
+    <div class="gallery gallery--wide extras"></div>
+    <div class="reader" hidden><div class="strip"></div></div>`;
+  $(".comic-cover", a).appendChild(img(c.cover, c.title, false));
+  $(".comic-cover", a).addEventListener("click", () => openLightbox([{ file: c.cover, title: c.title }], 0));
+  const ex = $(".extras", a);
+  c.extras.forEach((it, i) => ex.appendChild(pinCard(it, c.extras, i)));
+  const strip = $(".strip", a);
+  c.pages.forEach((p, i) => {
+    const pi = img(p, `${c.title} — page ${i + 1}`, false);
+    strip.appendChild(pi);
+  });
+  $(".read", a).addEventListener("click", (e) => {
+    const r = $(".reader", a);
+    r.hidden = !r.hidden;
+    e.target.textContent = r.hidden ? "📖 Read the pages" : "✕ Close the pages";
+    if (!r.hidden) r.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  comicsEl.appendChild(a);
+});
+
+// ---------- films ----------
+function videoEmbed(v, title) {
+  if (!v) return null;
+  let id = v.trim();
+  const yt = id.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+  if (yt) id = yt[1];
+  const vimeo = v.match(/vimeo\.com\/(\d+)/);
+  const f = document.createElement("iframe");
+  f.src = vimeo ? `https://player.vimeo.com/video/${vimeo[1]}` : `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+  f.title = title || "Film";
+  f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  f.loading = "lazy";
+  return f;
+}
+const filmsEl = $("[data-films]");
+CONTENT.films.forEach((film) => {
+  const card = document.createElement("article");
+  card.className = "film";
+  card.innerHTML = `<p class="tape-label">${film.title}${film.year ? `<br>(${film.year})` : ""}</p>`;
+  const strip = document.createElement("div");
+  strip.className = "filmstrip";
+  strip.appendChild(videoEmbed(film.youtube, film.title) || img(film.poster, film.title));
+  card.appendChild(strip);
+  if (film.text) card.insertAdjacentHTML("beforeend", `<p class="film-text">${film.text}</p>`);
+  filmsEl.appendChild(card);
+});
+
+// animation loops
+const loopsEl = $("[data-animations]");
+(CONTENT.animations || []).forEach((a) => {
+  const f = document.createElement("figure");
+  f.className = "loop taped";
+  f.style.setProperty("--tilt", tilt());
+  f.innerHTML = `<video src="images/anim/${a.file}.mp4" poster="images/anim/${a.file}.jpg" autoplay loop muted playsinline preload="metadata"></video><figcaption>${a.title}</figcaption>`;
+  loopsEl.appendChild(f);
+});
+
+// ---------- installations ----------
+const instEl = $("[data-installations]");
+CONTENT.installations.forEach((p) => {
+  const a = document.createElement("article");
+  a.className = "installation";
+  a.innerHTML = `
+    <p class="tape-label big">${p.title}<br><small>${p.subtitle || ""}</small></p>
+    <div class="inst-grid">
+      <div class="inst-photos"></div>
+      <div class="card notebook"><h3 class="label blue">Concept</h3><p>${p.text}</p></div>
+    </div>`;
+  const photos = $(".inst-photos", a);
+  const list = p.images.map((f) => ({ file: f, title: p.title }));
+  list.forEach((it, i) => {
+    const f = document.createElement("figure");
+    f.className = "taped";
+    f.style.setProperty("--tilt", tilt());
+    f.appendChild(img(it.file, p.title));
+    f.addEventListener("click", () => openLightbox(list, i));
+    photos.appendChild(f);
+  });
+  instEl.appendChild(a);
+});
+
+// ---------- lightbox (with prev / next) ----------
+const lb = $("#lightbox");
+let lbList = [], lbIdx = 0;
+function showLb() {
+  const it = lbList[lbIdx];
+  const im = $("img", lb);
+  im.src = W(it.file, false);
+  im.alt = it.title || "";
+  $(".caption", lb).textContent = it.title || "";
+  $(".prev", lb).hidden = $(".next", lb).hidden = lbList.length < 2;
+}
+function openLightbox(list, idx) {
+  lbList = list; lbIdx = idx; showLb();
+  if (!lb.open) lb.showModal();
+}
+const step = (d) => { lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLb(); };
+$(".close", lb).onclick = () => lb.close();
+$(".prev", lb).onclick = (e) => { e.stopPropagation(); step(-1); };
+$(".next", lb).onclick = (e) => { e.stopPropagation(); step(1); };
+lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+document.addEventListener("keydown", (e) => {
+  if (!lb.open) return;
+  if (e.key === "ArrowRight") step(1);
+  if (e.key === "ArrowLeft") step(-1);
+});
+
+// ---------- cover <-> folder + tab routing ----------
+const cover = $("#cover");
+const portfolio = $("#portfolio");
+const pages = $$(".page");
+const tabs = $$(".tabs .tab");
+
+function show(id) {
+  if (!id) { cover.hidden = false; portfolio.hidden = true; return; }
+  cover.hidden = true;
+  portfolio.hidden = false;
+  pages.forEach((p) => (p.hidden = p.id !== id));
+  tabs.forEach((t) => t.classList.toggle("active", t.getAttribute("href") === "#" + id));
+  window.scrollTo(0, 0);
+}
+function route() {
+  const id = location.hash.slice(1);
+  show(pages.some((p) => p.id === id) ? id : null);
+}
+$("#openFolder").onclick = () => {
+  cover.classList.add("opening");
+  setTimeout(() => { cover.classList.remove("opening"); location.hash = "about"; }, 350);
+};
+window.addEventListener("hashchange", route);
+route();
+
+$("#year").textContent = new Date().getFullYear();
